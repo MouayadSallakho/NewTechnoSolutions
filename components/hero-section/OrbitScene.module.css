@@ -12,6 +12,7 @@
   isolation: isolate;
   pointer-events: none;
   transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
 .sceneHaze,
@@ -24,16 +25,26 @@
 
 .sceneHazeA {
   inset: 8% -8% 10% 22%;
-  background: radial-gradient(circle at 50% 50%, rgba(132, 255, 245, 0.05), rgba(132, 255, 245, 0.012) 28%, transparent 62%);
-  filter: blur(34px);
-  opacity: 0.52;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(132, 255, 245, 0.045),
+    rgba(132, 255, 245, 0.012) 28%,
+    transparent 62%
+  );
+  filter: blur(26px);
+  opacity: 0.46;
 }
 
 .sceneHazeB {
   inset: 18% -2% 8% 34%;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.008) 28%, transparent 54%);
-  filter: blur(42px);
-  opacity: 0.4;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.008) 28%,
+    transparent 54%
+  );
+  filter: blur(30px);
+  opacity: 0.34;
 }
 
 .vortexGlow {
@@ -42,9 +53,16 @@
   left: 47.8%;
   top: 52.8%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 50% 50%, rgba(133, 255, 245, 0.15) 0%, rgba(133, 255, 245, 0.07) 18%, rgba(133, 255, 245, 0.02) 42%, transparent 72%);
-  filter: blur(46px);
-  opacity: 0.82;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(133, 255, 245, 0.12) 0%,
+    rgba(133, 255, 245, 0.055) 18%,
+    rgba(133, 255, 245, 0.018) 42%,
+    transparent 72%
+  );
+  filter: blur(30px);
+  opacity: 0.76;
+  will-change: transform, opacity;
 }
 
 .vortexShadow {
@@ -55,6 +73,7 @@
   height: 650px !important;
   transform: translate(-50%, -50%) rotate(23deg);
 }
+
 [dir="rtl"] .vortexShadow {
   aspect-ratio: 1.03;
   left: 30.8%;
@@ -63,15 +82,16 @@
   height: 650px !important;
   transform: translate(-50%, -50%) rotate(23deg);
 }
-@media(max-width:1200px){
-[dir="rtl"] .vortexShadow {
-  aspect-ratio: 1.03;
-  left: 22.8%;
-  top: 96%;
-  width: 258px !important;
-  height: 650px !important;
-  transform: translate(-50%, -50%) rotate(23deg);
-}
+
+@media (max-width: 1200px) {
+  [dir="rtl"] .vortexShadow {
+    aspect-ratio: 1.03;
+    left: 22.8%;
+    top: 96%;
+    width: 258px !important;
+    height: 650px !important;
+    transform: translate(-50%, -50%) rotate(23deg);
+  }
 }
 
 .vortexShadowImage {
@@ -101,20 +121,20 @@
 }
 
 .orbitFaint {
-  opacity: 0.62;
+  opacity: 0.58;
 }
 
 .orbitBlur {
-  opacity: 0.26;
-  stroke-width: 1.5;
+  opacity: 0.18;
+  stroke-width: 1.3;
 }
 
 .orbitBlurLight {
-  opacity: 0.18;
+  opacity: 0.14;
 }
 
 .orbitAccentPath {
-  opacity: 0.24;
+  opacity: 0.2;
   stroke-width: 0.8;
 }
 
@@ -122,11 +142,12 @@
   color: rgba(255, 255, 255, 0.98);
   transform-box: fill-box;
   transform-origin: center;
-  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.18));
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.14));
+  will-change: transform, opacity;
 }
 
 .orbitIconStatic {
-  opacity: 0.9;
+  opacity: 0.88;
 }
 
 .orbitIconMoving {
@@ -149,5 +170,16 @@
 @media (max-width: 767.98px) {
   .orbitIconOptional {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitScene,
+  .vortexGlow,
+  .orbitIcon,
+  .sceneHazeA,
+  .sceneHazeB {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -16,9 +16,12 @@ export default function StratoSolutionsPage() {
     <main>
       <HeaderStrato />
 
-      <section className={styles.stratoHero}>
-        <div className={styles.bgGlowOne}></div>
-        <div className={styles.bgGlowTwo}></div>
+      <section
+        className={styles.stratoHero}
+        aria-labelledby="strato-hero-title"
+      >
+        <div className={styles.bgGlowOne} aria-hidden="true"></div>
+        <div className={styles.bgGlowTwo} aria-hidden="true"></div>
 
         <div className="container">
           <div className={styles.heroContent}>
@@ -27,7 +30,9 @@ export default function StratoSolutionsPage() {
               <p>{t.stratoPage.hero.tag}</p>
             </div>
 
-            <h1 className={styles.heroTitle}>{t.stratoPage.hero.title}</h1>
+            <h1 id="strato-hero-title" className={styles.heroTitle}>
+              {t.stratoPage.hero.title}
+            </h1>
 
             <div className={styles.heroImageWrap}>
               <Image
@@ -37,6 +42,9 @@ export default function StratoSolutionsPage() {
                 width={1600}
                 height={400}
                 priority
+                fetchPriority="high"
+                quality={90}
+                sizes="(max-width: 767.98px) 100vw, (max-width: 1199.98px) 92vw, 1200px"
               />
             </div>
           </div>

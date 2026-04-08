@@ -2,8 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import Styles from "./statsKey.module.css";
 import CountUpNumber from "./CountUpNumber";
 import { useLanguage } from "@/context/LanguageContext";
@@ -11,19 +9,14 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function StatsKey() {
   const sectionRef = useRef(null);
   const [startCount, setStartCount] = useState(false);
-  const { t, isArabic } = useLanguage();
+  const { t } = useLanguage();
 
   const stats = t.stats.items;
 
   useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      offset: 120,
-    });
-  }, []);
+    const node = sectionRef.current;
+    if (!node) return;
 
-  useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -31,30 +24,34 @@ export default function StatsKey() {
           observer.disconnect();
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.3 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    observer.observe(node);
 
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section className={Styles.statsKey} ref={sectionRef}>
+    <section
+      className={Styles.statsKey}
+      ref={sectionRef}
+      aria-labelledby="stats-section-title"
+    >
       <div className="container">
-        <div className={Styles.text} data-aos="fade-up">
+        <div className={Styles.text}>
           <div className={Styles.heading}>
             <span className={Styles.line}></span>
             <p>{t.stats.label}</p>
           </div>
 
-          <p className={Styles.description}>{t.stats.description}</p>
+          <h2 id="stats-section-title" className={Styles.description}>
+            {t.stats.description}
+          </h2>
         </div>
 
         <div className="row align-items-stretch g-lg-4 g-3">
-          <div className="col-lg-4" data-aos={isArabic ? "fade-left" : "fade-right"}>
+          <div className="col-lg-4">
             <div className={Styles.imageWrapper}>
               <Image
                 src="/images/statesKey.png"
@@ -62,6 +59,8 @@ export default function StatsKey() {
                 className={Styles.statsImage}
                 width={800}
                 height={430}
+                loading="lazy"
+                sizes="(max-width: 991.98px) 100vw, (max-width: 1199.98px) 33vw, 30vw"
               />
             </div>
           </div>
@@ -71,8 +70,6 @@ export default function StatsKey() {
               {stats.map((item, index) => (
                 <div
                   key={index}
-                  data-aos="fade-up"
-                  data-aos-delay={index * 100}
                   className={`${Styles.statItem} ${
                     item.number === null ? Styles.emptyItem : ""
                   }`}

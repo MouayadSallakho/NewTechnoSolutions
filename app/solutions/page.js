@@ -14,11 +14,14 @@ export default function SolutionsPage() {
     <main>
       <HeaderSolutions />
 
-      <section className={styles.solutionsHero}>
-        <div className={styles.bgGlowOne}></div>
-        <div className={styles.bgGlowTwo}></div>
-        <div className={styles.bgGlowThree}></div>
-        <div className={styles.bgGlowFour}></div>
+      <section
+        className={styles.solutionsHero}
+        aria-labelledby="solutions-page-title"
+      >
+        <div className={styles.bgGlowOne} aria-hidden="true"></div>
+        <div className={styles.bgGlowTwo} aria-hidden="true"></div>
+        <div className={styles.bgGlowThree} aria-hidden="true"></div>
+        <div className={styles.bgGlowFour} aria-hidden="true"></div>
 
         <div className="container">
           <div className={styles.heroContent}>
@@ -27,7 +30,7 @@ export default function SolutionsPage() {
               <p>{t.solutionsPage.hero.tag}</p>
             </div>
 
-            <h1 className={styles.heroTitle}>
+            <h1 id="solutions-page-title" className={styles.heroTitle}>
               <span>{t.solutionsPage.hero.titleLine1}</span>
               <span>{t.solutionsPage.hero.titleLine2}</span>
             </h1>

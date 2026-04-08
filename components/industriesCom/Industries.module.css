@@ -33,6 +33,7 @@
 .heading p {
   margin: 0;
   white-space: nowrap;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-size: 24px;
   line-height: 100%;
@@ -48,6 +49,7 @@
 .description {
   margin: 0;
   display: block;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-size: 48px;
   line-height: 60px;
@@ -57,13 +59,14 @@
 
 .subText {
   display: block;
+  margin: 0;
   padding-top: 18px;
-  font-weight: 400;
+  font-family: "Axiforma", sans-serif;
+  font-weight: 200;
   font-size: 32px;
-  line-height: 32px;
-  letter-spacing: 1px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
   color: #0a0a0a;
-      font-family: Axiforma-Thin;
 }
 
 /* layout switch */
@@ -84,10 +87,9 @@
   background-color: #111;
   cursor: pointer;
   transition:
-    transform 0.38s ease,
-    box-shadow 0.38s ease,
-    filter 0.38s ease,
-    opacity 0.38s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   transform: translateY(0) scale(1);
 }
@@ -97,12 +99,12 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: grayscale(100%);
+  filter: grayscale(85%);
   transform: scale(1);
   transition:
-    transform 0.55s ease,
-    filter 0.45s ease,
-    opacity 0.45s ease;
+    transform 0.35s ease,
+    filter 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .overlay {
@@ -116,8 +118,8 @@
     rgba(0, 0, 0, 0.08) 100%
   );
   transition:
-    background 0.35s ease,
-    opacity 0.35s ease;
+    background 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .boxTitle {
@@ -131,16 +133,15 @@
   align-items: flex-start;
   gap: 10px;
   transition:
-    color 0.3s ease,
-    transform 0.3s ease,
-    opacity 0.3s ease;
-  font-weight: 400;
+    color 0.22s ease,
+    transform 0.22s ease,
+    opacity 0.22s ease;
+  font-family: "Axiforma", sans-serif;
+  font-weight: 700;
   font-size: 18px;
   line-height: 22px;
   letter-spacing: 0;
   color: #ffffff;
-
-  font-family: Axiforma-Bold;
 }
 
 .boxTitle span {
@@ -151,21 +152,21 @@
   background-color: #ffffff;
   margin-top: 12px;
   transition:
-    background-color 0.3s ease,
-    transform 0.3s ease,
-    opacity 0.3s ease;
+    background-color 0.22s ease,
+    transform 0.22s ease,
+    opacity 0.22s ease;
 }
 
 /* desktop hover only */
 @media (min-width: 992px) {
   .box:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 22px 38px rgba(0, 0, 0, 0.16);
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.12);
   }
 
   .box:hover img {
-    filter: grayscale(20%);
-    transform: scale(1.07);
+    filter: grayscale(25%);
+    transform: scale(1.04);
   }
 
   .box:hover .overlay {
@@ -184,7 +185,7 @@
 
   .box:hover .boxTitle span {
     background-color: #2b6cdf;
-    transform: scale(1.15);
+    transform: scale(1.1);
   }
 }
 
@@ -208,7 +209,7 @@
 
 .industriesSwiper :global(.swiper-slide) {
   height: auto;
-  transition: transform 0.38s ease, opacity 0.38s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 .swiperBox {
@@ -218,13 +219,13 @@
 /* mobile/tablet inactive slide style */
 @media (max-width: 991.98px) {
   .industriesSwiper :global(.swiper-slide) .swiperBox {
-    transform: scale(0.94);
-    opacity: 0.92;
+    transform: scale(0.96);
+    opacity: 0.94;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
   }
 
   .industriesSwiper :global(.swiper-slide) .swiperBox img {
-    filter: grayscale(100%);
+    filter: grayscale(95%);
     transform: scale(1);
   }
 
@@ -247,11 +248,10 @@
     transform: scale(1);
   }
 
-  /* active card */
   .industriesSwiper :global(.swiper-slide-active) .swiperBox {
     transform: scale(1);
     opacity: 1;
-    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
   }
 
   .industriesSwiper :global(.swiper-slide-active) .swiperBox img {
@@ -276,7 +276,7 @@
 
   .industriesSwiper :global(.swiper-slide-active) .swiperBox .boxTitle span {
     background-color: #2b6cdf;
-    transform: scale(1.1);
+    transform: scale(1.08);
   }
 }
 
@@ -308,7 +308,7 @@
   border-radius: 999px;
   background: #9b9b9b;
   opacity: 1;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
 .industriesSwiper :global(.swiper-pagination-bullet-active) {
@@ -462,5 +462,17 @@
 @media (max-width: 767.98px) {
   [dir="rtl"] .text {
     align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .box img,
+  .overlay,
+  .boxTitle,
+  .boxTitle span,
+  .industriesSwiper :global(.swiper-slide),
+  .industriesSwiper :global(.swiper-pagination-bullet) {
+    transition: none !important;
   }
 }

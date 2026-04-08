@@ -14,10 +14,7 @@ export default function Credibility() {
   const credibilityData = t.credibility.items;
 
   return (
-    <section
-      className={Styles.credibility}
-      dir={isArabic ? "rtl" : "ltr"}
-    >
+    <section className={Styles.credibility} dir={isArabic ? "rtl" : "ltr"}>
       <div className="container">
         <div className={Styles.text}>
           <div className={Styles.heading}>
@@ -51,29 +48,26 @@ export default function Credibility() {
         </div>
 
         <div className={Styles.mobileContent}>
-          <div
-            className={Styles.swiperWrap}
-            dir={isArabic ? "rtl" : "ltr"}
-          >
+          <div className={Styles.swiperWrap} dir={isArabic ? "rtl" : "ltr"}>
             <Swiper
               key={isArabic ? "rtl" : "ltr"}
               modules={[Pagination]}
-              slidesPerView={1.08}
+              slidesPerView={1.02}
               spaceBetween={14}
               pagination={{ clickable: true }}
               dir={isArabic ? "rtl" : "ltr"}
               style={{ direction: isArabic ? "rtl" : "ltr" }}
               breakpoints={{
                 420: {
-                  slidesPerView: 1.1,
+                  slidesPerView: 1.05,
                   spaceBetween: 14,
                 },
                 576: {
-                  slidesPerView: 1.2,
+                  slidesPerView: 1.15,
                   spaceBetween: 16,
                 },
                 768: {
-                  slidesPerView: 1.45,
+                  slidesPerView: 1.35,
                   spaceBetween: 18,
                 },
                 992: {

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./ProjectComp.module.css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
@@ -14,7 +15,11 @@ export default function ProjectComp() {
   const projects = t.projects.items;
 
   return (
-    <section className={styles.Project} dir={isArabic ? "rtl" : "ltr"}>
+    <section
+      className={styles.Project}
+      dir={isArabic ? "rtl" : "ltr"}
+      aria-labelledby="projects-section-title"
+    >
       <div className="container">
         <div
           className={`${styles.topRow} ${
@@ -36,6 +41,7 @@ export default function ProjectComp() {
             </div>
 
             <h2
+              id="projects-section-title"
               className={`${styles.description} ${
                 isArabic ? styles.descriptionArabic : styles.descriptionEnglish
               }`}
@@ -49,10 +55,10 @@ export default function ProjectComp() {
               isArabic ? styles.btnWrapperArabic : styles.btnWrapperEnglish
             }`}
           >
-            <a href="#" className={styles.viewAllBtn}>
+            <Link href="/projects" className={styles.viewAllBtn}>
               <span className={styles.viewAllText}>{t.projects.viewAll}</span>
 
-              <span className={styles.arrowCircle}>
+              <span className={styles.arrowCircle} aria-hidden="true">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="18"
@@ -76,7 +82,7 @@ export default function ProjectComp() {
                   />
                 </svg>
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -92,16 +98,18 @@ export default function ProjectComp() {
 
               return (
                 <div className={colClass} key={project.id}>
-                  <a
-                    href="#"
+                  <Link
+                    href="/projects"
                     className={`${styles.holderInfo} ${styles[project.cardClass]}`}
+                    aria-label={project.title}
                   >
                     <div className={styles.imageWrapper}>
                       <Image
                         src={project.image}
                         alt={project.alt}
                         fill
-                        sizes="(max-width: 575.98px) 100vw, (max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, (max-width: 1199.98px) 33vw, 33vw"
+                        loading="lazy"
+                        sizes="(max-width: 575.98px) 100vw, (max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, (max-width: 1199.98px) 33vw, (max-width: 1399.98px) 30vw, 420px"
                       />
                     </div>
 
@@ -109,7 +117,7 @@ export default function ProjectComp() {
                       <p>{project.title}</p>
                       <span>{project.date}</span>
                     </div>
-                  </a>
+                  </Link>
                 </div>
               );
             })}
@@ -144,10 +152,10 @@ export default function ProjectComp() {
                 isArabic ? styles.btnWrapperArabic : styles.btnWrapperEnglish
               }`}
             >
-              <a href="#" className={styles.viewAllBtn}>
+              <Link href="/projects" className={styles.viewAllBtn}>
                 <span className={styles.viewAllText}>{t.projects.viewAll}</span>
 
-                <span className={styles.arrowCircle}>
+                <span className={styles.arrowCircle} aria-hidden="true">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="18"
@@ -171,7 +179,7 @@ export default function ProjectComp() {
                     />
                   </svg>
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -202,16 +210,18 @@ export default function ProjectComp() {
             >
               {projects.map((project) => (
                 <SwiperSlide key={project.id}>
-                  <a
-                    href="#"
+                  <Link
+                    href="/projects"
                     className={`${styles.holderInfo} ${styles.mobileCard}`}
+                    aria-label={project.title}
                   >
                     <div className={styles.mobileImageWrap}>
                       <Image
                         src={project.image}
                         alt={project.alt}
                         fill
-                        sizes="(max-width: 575.98px) 100vw, (max-width: 767.98px) 100vw, 100vw"
+                        loading="lazy"
+                        sizes="(max-width: 575.98px) 92vw, (max-width: 767.98px) 88vw, 80vw"
                       />
                     </div>
 
@@ -219,7 +229,7 @@ export default function ProjectComp() {
                       <p>{project.title}</p>
                       <span>{project.date}</span>
                     </div>
-                  </a>
+                  </Link>
                 </SwiperSlide>
               ))}
             </Swiper>

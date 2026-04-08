@@ -30,6 +30,7 @@
   margin: 0;
   color: #111;
   white-space: nowrap;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-size: 24px;
   line-height: 1;
@@ -40,6 +41,7 @@
 .title {
   margin: 0;
   color: #111;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-size: 48px;
   line-height: 60px;
@@ -73,6 +75,13 @@
   -webkit-backface-visibility: hidden;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logoItem {
+  flex: 0 0 auto;
 }
 
 .moveLeft {
@@ -86,25 +95,24 @@
 .logoCard {
   width: 180px;
   height: 95px;
-  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 10px 18px;
   border-radius: 14px;
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease;
   transform: translateZ(0);
   user-select: none;
   -webkit-user-select: none;
 }
 
 .logoCard:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   background-color: rgba(0, 0, 0, 0.02);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
 }
 
 .logoImage {
@@ -204,7 +212,7 @@
   }
 
   .rowTrack {
-    gap: 0px;
+    gap: 0;
   }
 
   .logoCard {
@@ -238,5 +246,16 @@
 @media (max-width: 767.98px) {
   [dir="rtl"] .top {
     align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moveLeft,
+  .moveRight {
+    animation: none !important;
+  }
+
+  .logoCard {
+    transition: none !important;
   }
 }

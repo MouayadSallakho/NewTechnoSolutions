@@ -16,9 +16,12 @@ export default function CyberSolutionsPage() {
     <main>
       <HeaderCyber />
 
-      <section className={styles.cyberHero}>
-        <div className={styles.bgGlowOne}></div>
-        <div className={styles.bgGlowTwo}></div>
+      <section
+        className={styles.cyberHero}
+        aria-labelledby="cyber-hero-title"
+      >
+        <div className={styles.bgGlowOne} aria-hidden="true"></div>
+        <div className={styles.bgGlowTwo} aria-hidden="true"></div>
 
         <div className="container">
           <div className={styles.heroContent}>
@@ -27,7 +30,9 @@ export default function CyberSolutionsPage() {
               <p>{t.cyberPage.hero.tag}</p>
             </div>
 
-            <h1 className={styles.heroTitle}>{t.cyberPage.hero.title}</h1>
+            <h1 id="cyber-hero-title" className={styles.heroTitle}>
+              {t.cyberPage.hero.title}
+            </h1>
 
             <div className={styles.heroImageWrap}>
               <Image
@@ -37,6 +42,9 @@ export default function CyberSolutionsPage() {
                 width={1600}
                 height={420}
                 priority
+                fetchPriority="high"
+                quality={90}
+                sizes="(max-width: 767.98px) 100vw, (max-width: 1199.98px) 92vw, 1200px"
               />
             </div>
           </div>

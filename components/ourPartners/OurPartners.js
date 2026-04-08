@@ -44,30 +44,36 @@ function PartnerRow({
   direction = "left",
   duration = "28s",
   altPrefix,
+  rowIndex,
 }) {
   const loopImages = [...images, ...images];
 
   return (
     <div className={Styles.rowWrapper} dir="ltr">
-      <div
+      <ul
         className={`${Styles.rowTrack} ${
           direction === "right" ? Styles.moveRight : Styles.moveLeft
         }`}
         style={{ "--duration": duration }}
+        aria-label={`${altPrefix} row ${rowIndex + 1}`}
       >
         {loopImages.map((image, index) => (
-          <div className={Styles.logoCard} key={index}>
-            <Image
-              src={image}
-              alt={`${altPrefix} ${index + 1}`}
-              className={Styles.logoImage}
-              width={180}
-              height={56}
-              draggable={false}
-            />
-          </div>
+          <li className={Styles.logoItem} key={`${rowIndex}-${index}`}>
+            <div className={Styles.logoCard}>
+              <Image
+                src={image}
+                alt={`${altPrefix} ${((index % images.length) + 1)}`}
+                className={Styles.logoImage}
+                width={180}
+                height={56}
+                sizes="(max-width: 767.98px) 125px, (max-width: 991.98px) 150px, 180px"
+                loading="lazy"
+                draggable={false}
+              />
+            </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -79,6 +85,7 @@ export default function OurPartners() {
     <section
       className={Styles.ourPartners}
       dir={isArabic ? "rtl" : "ltr"}
+      aria-labelledby="partners-section-title"
     >
       <div className="container">
         <div className={Styles.top}>
@@ -87,7 +94,9 @@ export default function OurPartners() {
             <p>{t.partners.label}</p>
           </div>
 
-          <h2 className={Styles.title}>{t.partners.title}</h2>
+          <h2 id="partners-section-title" className={Styles.title}>
+            {t.partners.title}
+          </h2>
         </div>
 
         <div className={Styles.marqueeArea} dir="ltr">
@@ -96,24 +105,28 @@ export default function OurPartners() {
             direction="right"
             duration="26s"
             altPrefix={t.partners.logosAltPrefix}
+            rowIndex={0}
           />
           <PartnerRow
             images={partnerRows[1]}
             direction="left"
             duration="30s"
             altPrefix={t.partners.logosAltPrefix}
+            rowIndex={1}
           />
           <PartnerRow
             images={partnerRows[2]}
             direction="right"
             duration="24s"
             altPrefix={t.partners.logosAltPrefix}
+            rowIndex={2}
           />
           <PartnerRow
             images={partnerRows[3]}
             direction="left"
             duration="28s"
             altPrefix={t.partners.logosAltPrefix}
+            rowIndex={3}
           />
         </div>
       </div>

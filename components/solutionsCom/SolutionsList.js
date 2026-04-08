@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useMemo } from "react";
 import Styles from "./SolutionsList.module.css";
-import { FaArrowRight } from "react-icons/fa6";
 import { useLanguage } from "@/context/LanguageContext";
 
 const solutionsMeta = [
@@ -39,28 +39,63 @@ const solutionsMeta = [
   },
 ];
 
+function ArrowIcon({ isArabic, className }) {
+  return (
+    <svg
+      className={`${className} ${isArabic ? Styles.arrowRtl : ""}`}
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 12H19"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 5L19 12L12 19"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export default function SolutionsList({ excludeId = null }) {
   const { t, isArabic } = useLanguage();
 
-  const solutionsData = solutionsMeta.map((solutionMeta) => {
-    const translatedItem = t.solutionsList.items.find(
-      (item) => item.id === solutionMeta.id
-    );
+  const solutionsData = useMemo(() => {
+    return solutionsMeta.map((solutionMeta) => {
+      const translatedItem = t.solutionsList.items.find(
+        (item) => item.id === solutionMeta.id
+      );
 
-    return {
-      ...solutionMeta,
-      ...translatedItem,
-    };
-  });
+      return {
+        ...solutionMeta,
+        number: translatedItem?.number ?? "",
+        title: translatedItem?.title ?? "",
+        features: translatedItem?.features ?? [],
+      };
+    });
+  }, [t]);
 
-  const filteredSolutions = excludeId
-    ? solutionsData.filter((solution) => solution.id !== excludeId)
-    : solutionsData;
+  const filteredSolutions = useMemo(() => {
+    return excludeId
+      ? solutionsData.filter((solution) => solution.id !== excludeId)
+      : solutionsData;
+  }, [excludeId, solutionsData]);
 
   return (
     <section className={Styles.solutionsList}>
       <div className="container">
-        {filteredSolutions.map((solution) => (
+        {filteredSolutions.map((solution, index) => (
           <div
             className={`${Styles.solutionItem} ${Styles[solution.colorClass]}`}
             key={solution.id}
@@ -88,6 +123,8 @@ export default function SolutionsList({ excludeId = null }) {
                           alt={solution.title}
                           fill
                           sizes="(max-width: 767.98px) 100vw, (max-width: 991.98px) 42vw, 32vw"
+                          loading={index === 0 ? "eager" : "lazy"}
+                          quality={80}
                         />
                       </Link>
                     </div>
@@ -95,7 +132,7 @@ export default function SolutionsList({ excludeId = null }) {
                     <div className="col-lg-7 col-md-7 col-12">
                       <ul className={Styles.features}>
                         {solution.features.map((item, i) => (
-                          <li key={i}>{item}</li>
+                          <li key={`${solution.id}-${i}`}>{item}</li>
                         ))}
                       </ul>
                     </div>
@@ -110,7 +147,7 @@ export default function SolutionsList({ excludeId = null }) {
                     className={Styles.arrowBtn}
                     aria-label={`${t.solutionsList.ariaLabelPrefix} ${solution.title}`}
                   >
-                    <FaArrowRight className={isArabic ? Styles.arrowRtl : ""} />
+                    <ArrowIcon isArabic={isArabic} className={Styles.arrowIcon} />
                   </Link>
                 </div>
               </div>

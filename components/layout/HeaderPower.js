@@ -1,13 +1,80 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GrLanguage } from "react-icons/gr";
-import { HiArrowUpRight } from "react-icons/hi2";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./HeaderPower.module.css";
+
+function LanguageIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="13"
+      height="13"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M3.5 9H20.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M3.5 15H20.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 3C14.2 5.2 15.45 8.49 15.45 12C15.45 15.51 14.2 18.8 12 21"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 3C9.8 5.2 8.55 8.49 8.55 12C8.55 15.51 9.8 18.8 12 21"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowUpRightIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M7 17L17 7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 7H17V15"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export default function HeaderPower() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -57,36 +124,47 @@ export default function HeaderPower() {
     [t]
   );
 
-  const isLinkActive = (href) => {
-    if (href === "/") return pathname === "/";
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
+  const isLinkActive = useCallback(
+    (href) => {
+      if (href === "/") return pathname === "/";
+      return pathname === href || pathname.startsWith(`${href}/`);
+    },
+    [pathname]
+  );
 
   const isSolutionsActive =
     pathname === "/solutions" || pathname.startsWith("/solutions/");
 
-  const handleChangeLanguage = (selectedLanguage) => {
-    setLanguage(selectedLanguage);
-  };
+  const handleChangeLanguage = useCallback(
+    (selectedLanguage) => {
+      setLanguage(selectedLanguage);
+    },
+    [setLanguage]
+  );
 
-  const handleToggleMenu = () => {
+  const handleToggleMenu = useCallback(() => {
     setMenuOpen((prev) => !prev);
-  };
+  }, []);
 
-  const handleCloseMenu = () => {
+  const handleCloseMenu = useCallback(() => {
     setMenuOpen(false);
     setMobileSolutionsOpen(false);
-  };
+  }, []);
 
-  const toggleMobileSolutions = () => {
+  const toggleMobileSolutions = useCallback(() => {
     setMobileSolutionsOpen((prev) => !prev);
-  };
+  }, []);
 
-  const renderDesktopIndicator = (isActive) => {
+  useEffect(() => {
+    setMenuOpen(false);
+    setMobileSolutionsOpen(false);
+  }, [pathname]);
+
+  const renderDesktopIndicator = useCallback((isActive) => {
     if (isActive) {
       return (
         <span className={styles.activeIcon}>
-          <HiArrowUpRight />
+          <ArrowUpRightIcon />
         </span>
       );
     }
@@ -95,11 +173,11 @@ export default function HeaderPower() {
       <span className={styles.navIndicator}>
         <span className={styles.navDot}></span>
         <span className={styles.hoverIcon}>
-          <HiArrowUpRight />
+          <ArrowUpRightIcon />
         </span>
       </span>
     );
-  };
+  }, []);
 
   return (
     <header className={styles.siteHeader}>
@@ -108,12 +186,14 @@ export default function HeaderPower() {
           <div
             className={`d-none d-lg-flex align-items-center justify-content-between ${styles.heroNavDesktop}`}
           >
-            <Link href="/" className={styles.brand}>
+            <Link href="/" className={styles.brand} aria-label={t.header.logoAlt}>
               <Image
                 src="/images/MMainLogoPower.png"
                 alt={t.header.logoAlt}
                 width={184}
                 height={52}
+                priority
+                sizes="184px"
               />
             </Link>
 
@@ -126,6 +206,7 @@ export default function HeaderPower() {
                 className={`${styles.navLink} ${
                   pathname === "/" ? styles.desktopActive : ""
                 }`}
+                aria-current={pathname === "/" ? "page" : undefined}
               >
                 {renderDesktopIndicator(pathname === "/")}
                 <span>{t.header.links.home}</span>
@@ -137,12 +218,16 @@ export default function HeaderPower() {
                   className={`${styles.navLink} ${
                     isSolutionsActive ? styles.desktopActive : ""
                   }`}
+                  aria-current={isSolutionsActive ? "page" : undefined}
                 >
                   {renderDesktopIndicator(isSolutionsActive)}
                   <span>{t.header.links.solutions}</span>
                 </Link>
 
-                <div className={styles.desktopDropdownMenu}>
+                <div
+                  className={styles.desktopDropdownMenu}
+                  aria-label={t.header.links.solutions}
+                >
                   {solutionLinks.map((link) => (
                     <Link key={link.key} href={link.href}>
                       {link.label}
@@ -163,6 +248,7 @@ export default function HeaderPower() {
                       className={`${styles.navLink} ${
                         isActive ? styles.desktopActive : ""
                       }`}
+                      aria-current={isActive ? "page" : undefined}
                     >
                       {renderDesktopIndicator(isActive)}
                       <span>{link.label}</span>
@@ -184,7 +270,7 @@ export default function HeaderPower() {
                 aria-pressed={language === "en"}
               >
                 <span className={styles.langIcon}>
-                  <GrLanguage />
+                  <LanguageIcon />
                 </span>
                 <span>{t.header.languages.english}</span>
               </button>
@@ -206,12 +292,18 @@ export default function HeaderPower() {
             <div
               className={`d-flex align-items-center justify-content-between ${styles.heroNavMobile}`}
             >
-              <Link href="/" className={`${styles.brand} ${styles.mobileBrand}`}>
+              <Link
+                href="/"
+                className={`${styles.brand} ${styles.mobileBrand}`}
+                aria-label={t.header.logoAlt}
+              >
                 <Image
                   src="/images/MMainLogoPower.png"
                   alt={t.header.logoAlt}
                   width={184}
                   height={52}
+                  priority
+                  sizes="(max-width: 575.98px) 160px, 184px"
                 />
               </Link>
 
@@ -268,6 +360,7 @@ export default function HeaderPower() {
                 menuOpen ? styles.mobileDropdownMenuShow : ""
               }`}
               dir={isArabic ? "rtl" : "ltr"}
+              aria-hidden={!menuOpen}
             >
               <div className={styles.mobileMenuBody}>
                 <nav
@@ -278,6 +371,7 @@ export default function HeaderPower() {
                     href="/"
                     className={pathname === "/" ? styles.mobileCurrentPage : ""}
                     onClick={handleCloseMenu}
+                    aria-current={pathname === "/" ? "page" : undefined}
                   >
                     {t.header.links.home}
                   </Link>
@@ -290,8 +384,11 @@ export default function HeaderPower() {
                     <div className={styles.mobileSolutionsTopRow}>
                       <Link
                         href="/solutions"
-                        className={isSolutionsActive ? styles.mobileCurrentPage : ""}
+                        className={
+                          isSolutionsActive ? styles.mobileCurrentPage : ""
+                        }
                         onClick={handleCloseMenu}
+                        aria-current={isSolutionsActive ? "page" : undefined}
                       >
                         {t.header.links.solutions}
                       </Link>
@@ -301,6 +398,8 @@ export default function HeaderPower() {
                         className={styles.mobileSolutionsToggle}
                         onClick={toggleMobileSolutions}
                         aria-expanded={mobileSolutionsOpen}
+                        aria-controls="mobile-solutions-submenu"
+                        aria-label={t.header.links.solutions}
                       >
                         <span
                           className={`${styles.mobileSolutionsArrow} ${
@@ -313,6 +412,7 @@ export default function HeaderPower() {
                     </div>
 
                     <div
+                      id="mobile-solutions-submenu"
                       className={`${styles.mobileSolutionsSubmenu} ${
                         mobileSolutionsOpen
                           ? styles.mobileSolutionsSubmenuOpen
@@ -320,7 +420,11 @@ export default function HeaderPower() {
                       }`}
                     >
                       {solutionLinks.map((link) => (
-                        <Link key={link.key} href={link.href} onClick={handleCloseMenu}>
+                        <Link
+                          key={link.key}
+                          href={link.href}
+                          onClick={handleCloseMenu}
+                        >
                           {link.label}
                         </Link>
                       ))}
@@ -338,6 +442,7 @@ export default function HeaderPower() {
                           href={link.href}
                           className={isActive ? styles.mobileCurrentPage : ""}
                           onClick={handleCloseMenu}
+                          aria-current={isActive ? "page" : undefined}
                         >
                           {link.label}
                         </Link>

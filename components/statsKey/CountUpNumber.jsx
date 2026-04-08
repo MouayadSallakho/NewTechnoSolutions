@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from "react";
 
 export default function CountUpNumber({ end, duration = 2000, start }) {
   const [count, setCount] = useState(0);
-  const started = useRef(false);
+  const startedRef = useRef(false);
+  const frameRef = useRef(null);
+  const lastRenderedValueRef = useRef(-1);
 
   useEffect(() => {
-    if (!start || started.current) return;
+    if (!start || startedRef.current) return;
 
-    started.current = true;
+    startedRef.current = true;
 
     let startTime = null;
 
@@ -17,16 +19,25 @@ export default function CountUpNumber({ end, duration = 2000, start }) {
       if (!startTime) startTime = timestamp;
 
       const progress = Math.min((timestamp - startTime) / duration, 1);
-      const currentValue = Math.floor(progress * end);
+      const nextValue = Math.floor(progress * end);
 
-      setCount(currentValue);
+      if (nextValue !== lastRenderedValueRef.current) {
+        lastRenderedValueRef.current = nextValue;
+        setCount(nextValue);
+      }
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        frameRef.current = window.requestAnimationFrame(animate);
       }
     };
 
-    requestAnimationFrame(animate);
+    frameRef.current = window.requestAnimationFrame(animate);
+
+    return () => {
+      if (frameRef.current) {
+        window.cancelAnimationFrame(frameRef.current);
+      }
+    };
   }, [start, end, duration]);
 
   return <>{count.toLocaleString()}</>;

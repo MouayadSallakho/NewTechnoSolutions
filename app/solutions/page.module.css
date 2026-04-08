@@ -11,6 +11,7 @@
   overflow: hidden;
   position: relative;
   isolation: isolate;
+  contain: layout paint style;
 }
 
 .heroContent {
@@ -36,6 +37,7 @@
   border-radius: 50%;
   background-color: #2b6cdf;
   display: block;
+  flex-shrink: 0;
 }
 
 .topTag p {
@@ -67,6 +69,7 @@
   transform: translateY(34px);
   animation: titleReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   font-family: Axiforma-Medium;
+  text-wrap: balance;
 }
 
 .heroTitle span:first-child {
@@ -85,7 +88,8 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 1;
-  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .bgGlowOne {
@@ -203,11 +207,11 @@
 
 @keyframes sweepLight {
   0% {
-    transform: translateX(-4%) rotate(-6deg);
+    transform: translate3d(-4%, 0, 0) rotate(-6deg);
     opacity: 0.5;
   }
   100% {
-    transform: translateX(4%) rotate(-6deg);
+    transform: translate3d(4%, 0, 0) rotate(-6deg);
     opacity: 0.8;
   }
 }
@@ -282,5 +286,19 @@
     height: 150px;
     left: 28%;
     top: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topTag,
+  .heroTitle span,
+  .bgGlowOne,
+  .bgGlowTwo,
+  .bgGlowThree,
+  .bgGlowFour {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

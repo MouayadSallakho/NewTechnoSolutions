@@ -10,7 +10,11 @@ export default function Solutions() {
   const solutionsData = t.solutionsSection.items;
 
   return (
-    <section className={styles.Solutions}>
+    <section
+      className={styles.Solutions}
+      dir={isArabic ? "rtl" : "ltr"}
+      aria-labelledby="solutions-section-title"
+    >
       <div className="container">
         <div className={styles.text}>
           <div className={styles.heading}>
@@ -19,10 +23,10 @@ export default function Solutions() {
           </div>
 
           <div className={styles.textContent}>
-            <p className={styles.description}>{t.solutionsSection.title}</p>
-            <span className={styles.subText}>
-              {t.solutionsSection.subtitle}
-            </span>
+            <h2 id="solutions-section-title" className={styles.description}>
+              {t.solutionsSection.title}
+            </h2>
+            <p className={styles.subText}>{t.solutionsSection.subtitle}</p>
           </div>
         </div>
 
@@ -50,6 +54,8 @@ export default function Solutions() {
                       viewBox="0 0 29 16"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                      focusable="false"
                     >
                       <path
                         d="M28.33 9.13423C28.955 8.50923 28.955 7.49423 28.33 6.86923L21.93 0.469232C21.47 0.00923157 20.785 -0.125769 20.185 0.124232C19.585 0.374232 19.2 0.959232 19.2 1.60423V4.80423L2.4 4.80423C1.075 4.80423 0 5.87923 0 7.20423L0 8.80423C0 10.1292 1.075 11.2042 2.4 11.2042L19.2 11.2042V14.4042C19.2 15.0492 19.59 15.6342 20.19 15.8842C20.79 16.1342 21.475 15.9942 21.93 15.5342L28.33 9.13423Z"
@@ -70,6 +76,8 @@ export default function Solutions() {
                 className={styles.previewImage}
                 width={900}
                 height={550}
+                loading="lazy"
+                sizes="(max-width: 991.98px) 100vw, (max-width: 1199.98px) 42vw, 36vw"
               />
             </div>
           </div>

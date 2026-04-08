@@ -32,53 +32,60 @@
   margin: 0;
   color: #000;
   white-space: nowrap;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: 24px;
   line-height: 1.2;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-
 }
 
 .description {
   margin: 0;
   color: #000;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: 32px;
   line-height: 48px;
   letter-spacing: 0;
   max-width: 950px;
-  font-family: Axiforma-Medium;
 }
 
 .sliderWrapper {
   margin-top: 40px;
   overflow: hidden;
   direction: ltr;
+  position: relative;
 }
 
-.mySwiper {
-  padding: 0;
-  direction: ltr;
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: aboutMarquee 30s linear infinite;
+  will-change: transform;
 }
 
-.mySwiper :global(.swiper) {
-  direction: ltr !important;
+.marqueeReverse {
+  animation-direction: reverse;
 }
 
-.mySwiper :global(.swiper-wrapper) {
-  transition-timing-function: linear !important;
+.brandList {
+  display: flex;
   align-items: center;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.mySwiper :global(.swiper-slide) {
-  height: auto;
-  pointer-events: none;
+.brandItem {
+  flex: 0 0 auto;
 }
 
 .brandCard {
+  width: 180px;
   height: 120px;
   border-radius: 0;
   display: flex;
@@ -87,14 +94,7 @@
   padding: 0 20px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.3s ease, border-color 0.3s ease;
   transform: translateZ(0);
-  pointer-events: none;
-}
-
-.brandCard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .brandImage {
@@ -103,7 +103,6 @@
   object-fit: contain;
   display: block;
   transform: translateZ(0);
-  pointer-events: none;
 }
 
 /* Large screens */
@@ -122,6 +121,7 @@
   }
 
   .brandCard {
+    width: 168px;
     height: 110px;
     padding: 0 18px;
   }
@@ -163,7 +163,16 @@
     margin-top: 30px;
   }
 
+  .marqueeTrack {
+    animation-duration: 26s;
+  }
+
+  .brandList {
+    gap: 18px;
+  }
+
   .brandCard {
+    width: 156px;
     height: 100px;
     padding: 0 16px;
   }
@@ -207,7 +216,16 @@
     margin-top: 24px;
   }
 
+  .marqueeTrack {
+    animation-duration: 24s;
+  }
+
+  .brandList {
+    gap: 14px;
+  }
+
   .brandCard {
+    width: 145px;
     height: 90px;
     padding: 0 14px;
   }
@@ -247,7 +265,16 @@
     margin-top: 20px;
   }
 
+  .marqueeTrack {
+    animation-duration: 22s;
+  }
+
+  .brandList {
+    gap: 12px;
+  }
+
   .brandCard {
+    width: 132px;
     height: 85px;
     padding: 0 12px;
     border-radius: 12px;
@@ -274,6 +301,7 @@
   }
 
   .brandCard {
+    width: 120px;
     height: 78px;
     padding: 0 10px;
   }
@@ -298,4 +326,20 @@
 
 [dir="rtl"] .description {
   text-align: right;
+}
+
+@keyframes aboutMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none !important;
+    transform: none !important;
+  }
 }

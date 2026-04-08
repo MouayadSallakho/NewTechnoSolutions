@@ -118,7 +118,7 @@ function renderCards(items, styles) {
           className={styles.cardsSwiper}
         >
           {items.map((item, index) => (
-            <SwiperSlide key={index}>
+            <SwiperSlide key={index} className={styles.cardsSlide}>
               <div className={styles.box}>
                 <div className={styles.iconHolder}>
                   <Image

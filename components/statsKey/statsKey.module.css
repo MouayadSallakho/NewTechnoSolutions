@@ -31,6 +31,7 @@
 .heading p {
   margin: 0;
   color: #000;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-size: 20px;
   line-height: 1;
@@ -41,11 +42,11 @@
 .description {
   margin: 0;
   color: #111;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-size: 30px;
   line-height: 1.5;
   max-width: 950px;
-  font-weight: Axiforma-Medium;
 }
 
 .description strong {
@@ -83,7 +84,8 @@
 .statItem h3 {
   margin: 0 0 6px;
   color: #111;
-  font-weight: 500;
+  font-family: "Axiforma", sans-serif;
+  font-weight: 700;
   font-size: 46px;
   line-height: 1.1;
 }
@@ -91,6 +93,7 @@
 .statItem p {
   margin: 0;
   color: #6a6a6a;
+  font-family: "Axiforma", sans-serif;
   font-weight: 400;
   font-size: 20px;
   line-height: 1.3;

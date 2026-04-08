@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import styles from "./OrbitScene.module.css";
@@ -9,211 +9,242 @@ import styles from "./OrbitScene.module.css";
 gsap.registerPlugin(MotionPathPlugin);
 
 export default function OrbitScene() {
+  const rootRef = useRef(null);
+
   useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches;
+    );
     const desktopSceneMedia = window.matchMedia("(min-width: 768px)");
 
     let orbitTweens = [];
     let sceneTweens = [];
+    let rafId = null;
 
-    function clearOrbitTweens() {
+    const clearOrbitTweens = () => {
       orbitTweens.forEach((tween) => tween.kill());
       orbitTweens = [];
-    }
+    };
 
-    function clearSceneTweens() {
+    const clearSceneTweens = () => {
       sceneTweens.forEach((tween) => tween.kill());
       sceneTweens = [];
-    }
+    };
 
-    function clearAllSceneAnimations() {
+    const clearAllSceneAnimations = () => {
       clearOrbitTweens();
       clearSceneTweens();
-    }
+    };
 
-    function getOrbitIcons() {
-      return Array.from(document.querySelectorAll(".js-orbit-icon"));
-    }
+    const context = gsap.context(() => {
+      const getOrbitIcons = () =>
+        Array.from(root.querySelectorAll('[data-orbit-icon="true"]'));
 
-    function getStaticIcons() {
-      return Array.from(document.querySelectorAll(".orbit-icon-static"));
-    }
+      const getStaticIcons = () =>
+        Array.from(root.querySelectorAll('[data-static-icon="true"]'));
 
-    function positionOrAnimateIcons() {
-      clearOrbitTweens();
+      const positionOrAnimateIcons = () => {
+        clearOrbitTweens();
 
-      if (!desktopSceneMedia.matches) return;
+        if (!desktopSceneMedia.matches) return;
 
-      const orbitIcons = getOrbitIcons();
+        const orbitIcons = getOrbitIcons();
 
-      orbitIcons.forEach((icon) => {
-        const pathSelector = icon.dataset.path;
-        const duration = Number(icon.dataset.duration) || 30;
-        const start = Number(icon.dataset.start) || 0;
-        const path = document.querySelector(pathSelector);
+        orbitIcons.forEach((icon) => {
+          const pathSelector = icon.getAttribute("data-path");
+          const duration = Number(icon.getAttribute("data-duration")) || 30;
+          const start = Number(icon.getAttribute("data-start")) || 0;
 
-        if (!path) return;
+          if (!pathSelector) return;
 
-        if (prefersReducedMotion) {
-          gsap.set(icon, {
+          const path = root.querySelector(pathSelector);
+          if (!path) return;
+
+          if (prefersReducedMotion.matches) {
+            gsap.set(icon, {
+              motionPath: {
+                path,
+                align: path,
+                alignOrigin: [0.5, 0.5],
+                autoRotate: false,
+                start,
+              },
+            });
+            return;
+          }
+
+          const tween = gsap.to(icon, {
+            duration,
+            repeat: -1,
+            ease: "none",
+            force3D: true,
             motionPath: {
-              path: path,
+              path,
               align: path,
               alignOrigin: [0.5, 0.5],
               autoRotate: false,
-              start: start,
+              start,
+              end: start + 1,
             },
           });
+
+          orbitTweens.push(tween);
+        });
+      };
+
+      const animateStaticIcons = () => {
+        if (!desktopSceneMedia.matches || prefersReducedMotion.matches) return;
+
+        const staticIcons = getStaticIcons();
+
+        staticIcons.forEach((icon, index) => {
+          const tween = gsap.to(icon, {
+            y: index % 2 === 0 ? -3 : 3,
+            duration: 4.2 + index * 0.3,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            force3D: true,
+          });
+
+          sceneTweens.push(tween);
+        });
+      };
+
+      const animateScene = () => {
+        clearSceneTweens();
+
+        if (!desktopSceneMedia.matches || prefersReducedMotion.matches) return;
+
+        const orbitScene = root.querySelector('[data-scene-root="true"]');
+        const vortexGlow = root.querySelector('[data-vortex-glow="true"]');
+        const haze = root.querySelectorAll('[data-haze="true"]');
+        const orbitBlur = root.querySelectorAll('[data-orbit-blur="true"]');
+
+        if (orbitScene) {
+          const orbitSceneTween = gsap.to(orbitScene, {
+            x: 14,
+            y: -8,
+            duration: 8,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            force3D: true,
+          });
+
+          sceneTweens.push(orbitSceneTween);
+        }
+
+        if (vortexGlow) {
+          const glowTween = gsap.to(vortexGlow, {
+            scale: 1.04,
+            opacity: 0.92,
+            duration: 6.4,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            transformOrigin: "50% 50%",
+            force3D: true,
+          });
+
+          sceneTweens.push(glowTween);
+        }
+
+        if (haze.length) {
+          const hazeTween = gsap.to(haze, {
+            opacity: "+=0.04",
+            duration: 6.2,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            stagger: 0.35,
+          });
+
+          sceneTweens.push(hazeTween);
+        }
+
+        if (orbitBlur.length) {
+          const blurTween = gsap.to(orbitBlur, {
+            opacity: "+=0.035",
+            duration: 5.5,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            stagger: 0.3,
+          });
+
+          sceneTweens.push(blurTween);
+        }
+
+        animateStaticIcons();
+      };
+
+      const initAnimations = () => {
+        if (!desktopSceneMedia.matches) {
+          clearAllSceneAnimations();
           return;
         }
 
-        const tween = gsap.to(icon, {
-          duration: duration,
-          repeat: -1,
-          ease: "none",
-          motionPath: {
-            path: path,
-            align: path,
-            alignOrigin: [0.5, 0.5],
-            autoRotate: false,
-            start: start,
-            end: start + 1,
-          },
+        positionOrAnimateIcons();
+        animateScene();
+      };
+
+      const handleResize = () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+        }
+
+        rafId = window.requestAnimationFrame(() => {
+          if (!desktopSceneMedia.matches) {
+            clearAllSceneAnimations();
+            return;
+          }
+
+          initAnimations();
         });
-
-        orbitTweens.push(tween);
-      });
-    }
-
-    function animateStaticIcons() {
-      if (!desktopSceneMedia.matches || prefersReducedMotion) return;
-
-      const staticIcons = getStaticIcons();
-
-      staticIcons.forEach((icon, index) => {
-        const tween = gsap.to(icon, {
-          y: index % 2 === 0 ? -4 : 4,
-          opacity: 0.96,
-          duration: 3.8 + index * 0.35,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
-
-        sceneTweens.push(tween);
-      });
-    }
-
-    function animateScene() {
-      clearSceneTweens();
-
-      if (!desktopSceneMedia.matches || prefersReducedMotion) return;
-
-      const orbitScene = document.querySelector(".orbit-scene-root");
-      const vortexGlow = document.querySelector(".vortex-glow-node");
-      const haze = document.querySelectorAll(
-        ".scene-haze-a-node, .scene-haze-b-node"
-      );
-      const orbitBlur = document.querySelectorAll(".orbit-blur-node");
-
-      if (orbitScene) {
-        const orbitSceneTween = gsap.to(orbitScene, {
-          x: 24,
-          y: -12,
-          duration: 7,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          force3D: true,
-        });
-
-        sceneTweens.push(orbitSceneTween);
-      }
-
-      if (vortexGlow) {
-        const glowTween = gsap.to(vortexGlow, {
-          scale: 1.06,
-          opacity: 1,
-          duration: 5.8,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          transformOrigin: "50% 50%",
-          force3D: true,
-        });
-
-        sceneTweens.push(glowTween);
-      }
-
-      if (haze.length) {
-        const hazeTween = gsap.to(haze, {
-          opacity: "+=0.06",
-          duration: 5.5,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          stagger: 0.3,
-        });
-
-        sceneTweens.push(hazeTween);
-      }
-
-      if (orbitBlur.length) {
-        const blurTween = gsap.to(orbitBlur, {
-          opacity: "+=0.05",
-          duration: 4.8,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          stagger: 0.25,
-        });
-
-        sceneTweens.push(blurTween);
-      }
-    }
-
-    function initAnimations() {
-      if (!desktopSceneMedia.matches) {
-        clearAllSceneAnimations();
-        return;
-      }
-
-      positionOrAnimateIcons();
-      animateScene();
-      animateStaticIcons();
-    }
-
-    const handleResize = () => {
-      if (!desktopSceneMedia.matches) {
-        clearAllSceneAnimations();
-        return;
-      }
+      };
 
       initAnimations();
-    };
+      window.addEventListener("resize", handleResize);
 
-    initAnimations();
-    window.addEventListener("resize", handleResize);
+      return () => {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+        }
+
+        clearAllSceneAnimations();
+        window.removeEventListener("resize", handleResize);
+      };
+    }, root);
 
     return () => {
-      clearAllSceneAnimations();
-      window.removeEventListener("resize", handleResize);
+      context.revert();
     };
   }, []);
 
   return (
-    <div className={styles.sceneAosWrap}>
-      <div className={`${styles.orbitScene} orbit-scene-root`}>
+    <div className={styles.sceneAosWrap} ref={rootRef}>
+      <div
+        className={`${styles.orbitScene} orbit-scene-root`}
+        data-scene-root="true"
+      >
         <div
           className={`${styles.sceneHaze} ${styles.sceneHazeA} scene-haze-a-node`}
-        ></div>
-        <div
-          className={`${styles.sceneHaze} ${styles.sceneHazeB} scene-haze-b-node`}
+          data-haze="true"
         ></div>
 
-        <div className={`${styles.vortexGlow} vortex-glow-node`}></div>
+        <div
+          className={`${styles.sceneHaze} ${styles.sceneHazeB} scene-haze-b-node`}
+          data-haze="true"
+        ></div>
+
+        <div
+          className={`${styles.vortexGlow} vortex-glow-node`}
+          data-vortex-glow="true"
+        ></div>
 
         <div className={styles.vortexShadow}>
           <Image
@@ -222,6 +253,8 @@ export default function OrbitScene() {
             className={styles.vortexShadowImage}
             width={177}
             height={180}
+            sizes="177px"
+            loading="lazy"
           />
         </div>
 
@@ -231,6 +264,8 @@ export default function OrbitScene() {
           viewBox="0 0 780 640"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+          focusable="false"
         >
           <defs>
             <linearGradient
@@ -502,18 +537,21 @@ export default function OrbitScene() {
           <g className={styles.orbitGlowLayer}>
             <path
               className={`${styles.orbit} ${styles.orbitBlur} orbit-blur-node`}
+              data-orbit-blur="true"
               d="M 84 546 C 18 454, 118 340, 302 280 C 508 213, 726 181, 769 262 C 807 334, 682 468, 478 543 C 277 616, 120 618, 84 546"
               stroke="url(#grad-outer-cyan)"
               filter="url(#orbitGlow)"
             />
             <path
               className={`${styles.orbit} ${styles.orbitBlur} ${styles.orbitBlurLight} orbit-blur-node`}
+              data-orbit-blur="true"
               d="M 119 512 C 72 438, 158 356, 317 305 C 489 249, 659 224, 703 284 C 739 335, 641 432, 474 493 C 316 551, 157 565, 119 512"
               stroke="url(#grad-middle-white)"
               filter="url(#orbitGlow)"
             />
             <path
               className={`${styles.orbit} ${styles.orbitBlur} orbit-blur-node`}
+              data-orbit-blur="true"
               d="M 164 470 C 133 418, 194 364, 319 324 C 447 282, 579 263, 616 305 C 648 343, 575 418, 450 463 C 321 509, 190 512, 164 470"
               stroke="url(#grad-inner-mix)"
               filter="url(#orbitGlow)"
@@ -557,18 +595,21 @@ export default function OrbitScene() {
           <g className={styles.orbitStaticIcons}>
             <g
               className={`${styles.orbitIcon} ${styles.orbitIconStatic} orbit-icon-static`}
+              data-static-icon="true"
               transform="translate(654 165)"
             >
               <use href="#icon-branch" x="-11" y="-11" width="22" height="22"></use>
             </g>
             <g
               className={`${styles.orbitIcon} ${styles.orbitIconStatic} orbit-icon-static`}
+              data-static-icon="true"
               transform="translate(717 210)"
             >
               <use href="#icon-atom" x="-11" y="-11" width="22" height="22"></use>
             </g>
             <g
               className={`${styles.orbitIcon} ${styles.orbitIconStatic} ${styles.orbitIconOptional} orbit-icon-static`}
+              data-static-icon="true"
               transform="translate(665 318)"
             >
               <use
@@ -581,12 +622,14 @@ export default function OrbitScene() {
             </g>
             <g
               className={`${styles.orbitIcon} ${styles.orbitIconStatic} ${styles.orbitIconOptional} orbit-icon-static`}
+              data-static-icon="true"
               transform="translate(150 568)"
             >
               <use href="#icon-send" x="-11.5" y="-11.5" width="23" height="23"></use>
             </g>
             <g
               className={`${styles.orbitIcon} ${styles.orbitIconStatic} orbit-icon-static`}
+              data-static-icon="true"
               transform="translate(88 598)"
             >
               <use href="#icon-code" x="-11.5" y="-11.5" width="23" height="23"></use>
@@ -595,7 +638,8 @@ export default function OrbitScene() {
 
           <g className={styles.orbitMovingIcons}>
             <g
-              className={`${styles.orbitIcon} ${styles.orbitIconMoving} js-orbit-icon`}
+              className={`${styles.orbitIcon} ${styles.orbitIconMoving}`}
+              data-orbit-icon="true"
               data-path="#orbit-outer"
               data-duration="46"
               data-start="0.10"
@@ -603,7 +647,8 @@ export default function OrbitScene() {
               <use href="#icon-atom" x="-13" y="-13" width="26" height="26"></use>
             </g>
             <g
-              className={`${styles.orbitIcon} ${styles.orbitIconMoving} js-orbit-icon`}
+              className={`${styles.orbitIcon} ${styles.orbitIconMoving}`}
+              data-orbit-icon="true"
               data-path="#orbit-outer"
               data-duration="60"
               data-start="0.63"
@@ -611,7 +656,8 @@ export default function OrbitScene() {
               <use href="#icon-spark" x="-11" y="-11" width="22" height="22"></use>
             </g>
             <g
-              className={`${styles.orbitIcon} ${styles.orbitIconMoving} js-orbit-icon`}
+              className={`${styles.orbitIcon} ${styles.orbitIconMoving}`}
+              data-orbit-icon="true"
               data-path="#orbit-middle"
               data-duration="36"
               data-start="0.18"
@@ -619,7 +665,8 @@ export default function OrbitScene() {
               <use href="#icon-branch" x="-12" y="-12" width="24" height="24"></use>
             </g>
             <g
-              className={`${styles.orbitIcon} ${styles.orbitIconMoving} js-orbit-icon`}
+              className={`${styles.orbitIcon} ${styles.orbitIconMoving}`}
+              data-orbit-icon="true"
               data-path="#orbit-middle"
               data-duration="52"
               data-start="0.73"
@@ -627,7 +674,8 @@ export default function OrbitScene() {
               <use href="#icon-globe" x="-12" y="-12" width="24" height="24"></use>
             </g>
             <g
-              className={`${styles.orbitIcon} ${styles.orbitIconMoving} js-orbit-icon`}
+              className={`${styles.orbitIcon} ${styles.orbitIconMoving}`}
+              data-orbit-icon="true"
               data-path="#orbit-inner"
               data-duration="30"
               data-start="0.30"
@@ -635,7 +683,8 @@ export default function OrbitScene() {
               <use href="#icon-shield" x="-13" y="-13" width="26" height="26"></use>
             </g>
             <g
-              className={`${styles.orbitIcon} ${styles.orbitIconMoving} js-orbit-icon`}
+              className={`${styles.orbitIcon} ${styles.orbitIconMoving}`}
+              data-orbit-icon="true"
               data-path="#orbit-inner"
               data-duration="34"
               data-start="0.60"
@@ -643,7 +692,8 @@ export default function OrbitScene() {
               <use href="#icon-send" x="-12" y="-12" width="24" height="24"></use>
             </g>
             <g
-              className={`${styles.orbitIcon} ${styles.orbitIconMoving} js-orbit-icon`}
+              className={`${styles.orbitIcon} ${styles.orbitIconMoving}`}
+              data-orbit-icon="true"
               data-path="#orbit-inner"
               data-duration="39"
               data-start="0.87"

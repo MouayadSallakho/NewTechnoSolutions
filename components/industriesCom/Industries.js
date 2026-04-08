@@ -17,6 +17,7 @@ export default function Industries() {
     <section
       className={Styles.industries}
       dir={isArabic ? "rtl" : "ltr"}
+      aria-labelledby="industries-section-title"
     >
       <div className="container">
         <div className={Styles.text}>
@@ -26,8 +27,10 @@ export default function Industries() {
           </div>
 
           <div className={Styles.textContent}>
-            <p className={Styles.description}>{t.industries.title}</p>
-            <span className={Styles.subText}>{t.industries.subtitle}</span>
+            <h2 id="industries-section-title" className={Styles.description}>
+              {t.industries.title}
+            </h2>
+            <p className={Styles.subText}>{t.industries.subtitle}</p>
           </div>
         </div>
 
@@ -40,6 +43,7 @@ export default function Industries() {
                     src={item.image}
                     alt={item.title}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 575.98px) 100vw, (max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, (max-width: 1199.98px) 33vw, 25vw"
                   />
                   <div className={Styles.overlay}></div>
@@ -95,7 +99,8 @@ export default function Industries() {
                       src={item.image}
                       alt={item.title}
                       fill
-                      sizes="(max-width: 575.98px) 100vw, (max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, 33vw"
+                      loading="lazy"
+                      sizes="(max-width: 575.98px) 92vw, (max-width: 767.98px) 88vw, (max-width: 991.98px) 50vw, 33vw"
                     />
                     <div className={Styles.overlay}></div>
 
