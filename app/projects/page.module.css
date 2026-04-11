@@ -45,7 +45,7 @@
 .topTag p {
   margin: 0;
   color: #111111;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 20px;
   line-height: 1;
@@ -62,7 +62,7 @@
 .heroTitle span {
   display: block;
   color: #000000;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: clamp(48px, 8vw, 96px);
   line-height: 0.95;
@@ -136,7 +136,7 @@
   color: #205fdd;
   border: 1px solid rgba(79, 137, 255, 0.18);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: 14px;
   line-height: 1;
@@ -146,7 +146,7 @@
 .cardTitle {
   margin: 0 0 14px;
   color: #121212;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: clamp(28px, 3vw, 40px);
   line-height: 1.12;
@@ -157,7 +157,7 @@
 .cardText {
   margin: 0;
   color: #555b67;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: clamp(16px, 1.8vw, 20px);
   line-height: 1.7;
@@ -182,7 +182,7 @@
   justify-content: center;
   gap: 10px;
   text-decoration: none;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: 15px;
   transition:

@@ -33,7 +33,7 @@
 .heading p {
   margin: 0;
   white-space: nowrap;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 24px;
   line-height: 100%;
@@ -49,7 +49,7 @@
 .description {
   margin: 0;
   display: block;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 48px;
   line-height: 60px;
@@ -61,7 +61,7 @@
   display: block;
   margin: 0;
   padding-top: 18px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 200;
   font-size: 32px;
   line-height: 1.25;
@@ -136,7 +136,7 @@
     color 0.22s ease,
     transform 0.22s ease,
     opacity 0.22s ease;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 700;
   font-size: 18px;
   line-height: 22px;

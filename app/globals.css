@@ -1,44 +1,4 @@
 /* =========================
-   Axiforma Font Faces
-   Main = Regular 400
-   Thin = 200
-   Bold = 700
-   Italic = 400 italic
-========================= */
-
-@font-face {
-  font-family: "Axiforma";
-  src:
-    local("Axiforma Thin"),
-    url("/fonts/Axiforma-Thin.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 200;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Axiforma";
-  src:
-    local("Axiforma Regular"),
-    url("/fonts/Axiforma-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Axiforma";
-  src:
-    local("Axiforma Bold"),
-    url("/fonts/Axiforma-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-
-
-/* =========================
    Global Reset
 ========================= */
 
@@ -62,7 +22,7 @@ body {
 }
 
 body {
-  font-family: "Axiforma", sans-serif;
+  font-family: var(--font-poppins), sans-serif;
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
@@ -128,7 +88,7 @@ button {
 ========================= */
 
 .font-english {
-  font-family: "Axiforma", sans-serif;
+  font-family: var(--font-poppins), sans-serif;
 }
 
 .font-arabic {
@@ -144,40 +104,145 @@ button {
 }
 
 /* =========================
-   Axiforma Helpers
+   Poppins Helpers
 ========================= */
 
-.ax-thin-family {
-  font-family: "Axiforma", sans-serif;
+.en-thin-family {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.en-extralight-family {
+  font-family: var(--font-poppins), sans-serif;
   font-weight: 200;
   font-style: normal;
 }
 
-.ax-regular-family {
-  font-family: "Axiforma", sans-serif;
+.en-light-family {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.en-regular-family {
+  font-family: var(--font-poppins), sans-serif;
   font-weight: 400;
   font-style: normal;
 }
 
-.ax-bold-family {
-  font-family: "Axiforma", sans-serif;
+.en-medium-family {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.en-semibold-family {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.en-bold-family {
+  font-family: var(--font-poppins), sans-serif;
   font-weight: 700;
   font-style: normal;
 }
 
+.en-extrabold-family {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
 
+.en-black-family {
+  font-family: var(--font-poppins), sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
 
-/* Optional utility classes if you want direct usage */
+/* =========================
+   Tajawal Helpers
+========================= */
+
+.ar-extralight-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.ar-light-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.ar-regular-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.ar-medium-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.ar-bold-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.ar-extrabold-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.ar-black-family {
+  font-family: var(--font-tajawal), sans-serif;
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* =========================
+   Weight Utilities
+========================= */
 
 .fw-thin {
+  font-weight: 100;
+}
+
+.fw-extralight {
   font-weight: 200;
+}
+
+.fw-light {
+  font-weight: 300;
 }
 
 .fw-regular {
   font-weight: 400;
 }
 
+.fw-medium {
+  font-weight: 500;
+}
+
+.fw-semibold {
+  font-weight: 600;
+}
+
 .fw-bold {
   font-weight: 700;
 }
 
+.fw-extrabold {
+  font-weight: 800;
+}
+
+.fw-black {
+  font-weight: 900;
+}

@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { MdOutlineArrowOutward } from "react-icons/md";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { useMemo, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { useLanguage } from "@/context/LanguageContext";
@@ -40,6 +38,73 @@ const powerSolutionsMeta = [
   },
 ];
 
+function ArrowOutwardIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M7 17L17 7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 7H17V15"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowLeftIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M15 6L9 12L15 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M9 6L15 12L9 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function renderTextContent(content, styles) {
   if (Array.isArray(content)) {
     return content.map((paragraph, index) => (
@@ -68,7 +133,7 @@ function renderListItems(items) {
   ));
 }
 
-function renderFeatureCards(items, styles) {
+function FeatureCards({ items, styles }) {
   return (
     <>
       <div className={styles.cardsDesktop}>
@@ -82,6 +147,8 @@ function renderFeatureCards(items, styles) {
                     alt={item.iconAlt || item.title}
                     width={42}
                     height={42}
+                    loading="lazy"
+                    sizes="42px"
                   />
                 </div>
                 <p>{item.title}</p>
@@ -122,6 +189,8 @@ function renderFeatureCards(items, styles) {
                     alt={item.iconAlt || item.title}
                     width={42}
                     height={42}
+                    loading="lazy"
+                    sizes="42px"
                   />
                 </div>
                 <p>{item.title}</p>
@@ -136,12 +205,13 @@ function renderFeatureCards(items, styles) {
 
 export default function MainPowerAccordion() {
   const { t, isArabic } = useLanguage();
-
   const accordionContent = t.mainPowerAccordion;
 
   const powerSolutionsData = useMemo(() => {
+    const metaMap = new Map(powerSolutionsMeta.map((item) => [item.id, item]));
+
     return accordionContent.items.map((item) => {
-      const meta = powerSolutionsMeta.find((metaItem) => metaItem.id === item.id);
+      const meta = metaMap.get(item.id);
 
       return {
         ...item,
@@ -151,34 +221,19 @@ export default function MainPowerAccordion() {
   }, [accordionContent]);
 
   const [activeTab, setActiveTab] = useState(powerSolutionsData[0]?.id || "");
-  const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    if (!powerSolutionsData.length) return;
-
-    const hasActiveTab = powerSolutionsData.some((item) => item.id === activeTab);
-
-    if (!hasActiveTab) {
-      setActiveTab(powerSolutionsData[0].id);
-      setActiveIndex(0);
-    }
-  }, [powerSolutionsData, activeTab]);
+  const activeIndex = useMemo(() => {
+    const index = powerSolutionsData.findIndex((item) => item.id === activeTab);
+    return index === -1 ? 0 : index;
+  }, [activeTab, powerSolutionsData]);
 
   const activeSolution = useMemo(() => {
-    return (
-      powerSolutionsData.find((item) => item.id === activeTab) ||
-      powerSolutionsData[0]
-    );
-  }, [activeTab, powerSolutionsData]);
-
-  useEffect(() => {
-    const currentIndex = powerSolutionsData.findIndex(
-      (item) => item.id === activeTab
-    );
-    setActiveIndex(currentIndex === -1 ? 0 : currentIndex);
-  }, [activeTab, powerSolutionsData]);
+    return powerSolutionsData[activeIndex] || null;
+  }, [activeIndex, powerSolutionsData]);
 
   const goToIndex = (index) => {
+    if (!powerSolutionsData.length) return;
+
     const safeIndex = Math.max(0, Math.min(index, powerSolutionsData.length - 1));
     setActiveTab(powerSolutionsData[safeIndex].id);
   };
@@ -214,7 +269,7 @@ export default function MainPowerAccordion() {
               onClick={goPrev}
               aria-label={t.mainPowerAccordion.ui.previousSolution}
             >
-              {isArabic ? <FaArrowRight /> : <FaArrowLeft />}
+              {isArabic ? <ArrowRightIcon /> : <ArrowLeftIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -235,7 +290,7 @@ export default function MainPowerAccordion() {
               onClick={goNext}
               aria-label={t.mainPowerAccordion.ui.nextSolution}
             >
-              {isArabic ? <FaArrowLeft /> : <FaArrowRight />}
+              {isArabic ? <ArrowLeftIcon /> : <ArrowRightIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -265,7 +320,7 @@ export default function MainPowerAccordion() {
           className={styles.arrowButton}
           aria-label={t.mainPowerAccordion.ui.openSection}
         >
-          <MdOutlineArrowOutward />
+          <ArrowOutwardIcon />
         </button>
       </div>
 
@@ -286,7 +341,10 @@ export default function MainPowerAccordion() {
         {activeSolution.featureSection && (
           <div className={styles.sec}>
             <p>{activeSolution.featureSection.heading}</p>
-            {renderFeatureCards(activeSolution.featureSection.items, styles)}
+            <FeatureCards
+              items={activeSolution.featureSection.items}
+              styles={styles}
+            />
           </div>
         )}
 
@@ -314,6 +372,8 @@ export default function MainPowerAccordion() {
                     alt={`${activeSolution.title} ${index + 1}`}
                     width={600}
                     height={290}
+                    loading="lazy"
+                    sizes="(max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, 33vw"
                   />
                 </div>
               </div>

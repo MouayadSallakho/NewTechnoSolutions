@@ -43,7 +43,7 @@
 .topTag p {
   margin: 0;
   color: #111111;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 22px;
   line-height: 1;
@@ -60,7 +60,7 @@
 .heroTitle span {
   display: block;
   color: #000000;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: clamp(52px, 8vw, 96px);
   line-height: 0.95;
@@ -68,7 +68,7 @@
   opacity: 0;
   transform: translateY(34px);
   animation: titleReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  font-family: Axiforma-Medium;
+  font-family: inherit;
   text-wrap: balance;
 }
 

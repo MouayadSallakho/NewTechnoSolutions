@@ -69,6 +69,19 @@
   transform: translateY(-1px);
 }
 
+.navLink:focus-visible,
+.desktopDropdownMenu a:focus-visible,
+.desktopLang button:focus-visible,
+.mobileLangBtn:focus-visible,
+.menuToggleBtn:focus-visible,
+.mobileMenuLinks > a:focus-visible,
+.mobileSolutionsToggle:focus-visible,
+.mobileSolutionsSubmenu a:focus-visible {
+  outline: 2px solid #27b9aa;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
 .navIndicator {
   position: relative;
   width: 34px;
@@ -183,9 +196,11 @@
     transform 0.25s ease,
     visibility 0.25s ease;
   z-index: 100;
+  contain: paint;
 }
 
-.desktopDropdown:hover .desktopDropdownMenu {
+.desktopDropdown:hover .desktopDropdownMenu,
+.desktopDropdown:focus-within .desktopDropdownMenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -496,6 +511,7 @@
     max-height 0.35s ease,
     opacity 0.25s ease,
     transform 0.28s ease;
+  contain: layout paint;
 }
 
 .mobileDropdownMenuShow {
@@ -787,14 +803,45 @@
 .brand img {
   width: 184px;
 }
-@media (max-width: 991.98px){
+
+@media (max-width: 991.98px) {
   .brand img {
     width: 184px;
   }
 }
 
-@media (max-width: 575.98px){
-    .brand img {
-   width: 160px;
+@media (max-width: 575.98px) {
+  .brand img {
+    width: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .navDot,
+  .hoverIcon,
+  .desktopDropdownMenu,
+  .desktopDropdownMenu a,
+  .desktopLang button,
+  .mobileLangBtn,
+  .menuToggleBtn,
+  .menuToggleBtn span,
+  .mobileDropdownMenu,
+  .mobileMenuLinks > a,
+  .mobileSolutionsTopRow > a,
+  .mobileSolutionsArrow,
+  .mobileSolutionsSubmenu,
+  .mobileSolutionsSubmenu a {
+    transition: none !important;
+  }
+
+  .navLink:hover,
+  .desktopDropdownMenu a:hover,
+  .desktopLang button:hover,
+  .menuToggleBtn:hover,
+  .mobileMenuLinks > a:hover,
+  .mobileSolutionsTopRow > a:hover,
+  .mobileSolutionsSubmenu a:hover {
+    transform: none !important;
   }
 }

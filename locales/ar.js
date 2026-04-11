@@ -392,7 +392,6 @@ contactSection: {
   ],
 },
 
-
 footer: {
   tag: "ابقَ على تواصل",
   newsletterTitle: "اشترك في نشرتنا البريدية",
@@ -413,23 +412,19 @@ footer: {
   },
 
   social: {
-    instagram: "Instagram",
-    dribbble: "Dribbble",
-    linkedin: "LinkedIn",
+    instagram: "إنستغرام",
+    facebook: "فيسبوك",
+    linkedin: "لينكدإن",
   },
 
   contact: {
-    address: "123 شارع كريتيف، نيويورك",
-    phone: "+1 (234) 567-8910",
-    email: "hello@opalhaus.com",
+    address: "سنغقدار، دمشق، سوريا",
+    phone: "+963949612992",
+    email: "contact@tchnosolutions.sy",
   },
 
   copyright: "© 2014 Techno Solutions® جميع الحقوق محفوظة.",
 },
-
-
-
-
 
 solutionsPage: {
   hero: {

@@ -199,7 +199,8 @@
   contain: paint;
 }
 
-.desktopDropdown:hover .desktopDropdownMenu {
+.desktopDropdown:hover .desktopDropdownMenu,
+.desktopDropdown:focus-within .desktopDropdownMenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);

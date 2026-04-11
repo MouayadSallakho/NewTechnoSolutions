@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { MdOutlineArrowOutward } from "react-icons/md";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { useMemo, useState } from "react";
 import {
   FaBolt,
   FaPlug,
@@ -85,6 +83,73 @@ const iconMap = {
   FaWater,
 };
 
+function ArrowOutwardIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M7 17L17 7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 7H17V15"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowLeftIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M15 6L9 12L15 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M9 6L15 12L9 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function renderTextContent(content, styles) {
   if (Array.isArray(content)) {
     return content.map((paragraph, index) => (
@@ -101,10 +166,10 @@ function renderTextContent(content, styles) {
 function renderListItems(items) {
   return items.map((item, itemIndex) => (
     <li key={itemIndex}>
-      {typeof item === "object" && item.strong ? (
+      {typeof item === "object" && item !== null ? (
         <>
-          <strong>{item.strong} </strong>
-          {item.text}
+          {item.strong ? <strong>{item.strong} </strong> : null}
+          {item.text ? item.text : null}
         </>
       ) : (
         item
@@ -113,7 +178,7 @@ function renderListItems(items) {
   ));
 }
 
-function renderCards(items, styles) {
+function SolutionCards({ items, styles }) {
   return (
     <>
       <div className={styles.cardsDesktop}>
@@ -179,12 +244,13 @@ function renderCards(items, styles) {
 
 export default function MainSmartAccordion() {
   const { t, isArabic } = useLanguage();
-
   const accordionContent = t.mainSmartAccordion;
 
   const smartSolutionsData = useMemo(() => {
+    const metaMap = new Map(smartSolutionsMeta.map((item) => [item.id, item]));
+
     return accordionContent.items.map((item) => {
-      const meta = smartSolutionsMeta.find((metaItem) => metaItem.id === item.id);
+      const meta = metaMap.get(item.id);
 
       return {
         ...item,
@@ -194,34 +260,19 @@ export default function MainSmartAccordion() {
   }, [accordionContent]);
 
   const [activeTab, setActiveTab] = useState(smartSolutionsData[0]?.id || "");
-  const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    if (!smartSolutionsData.length) return;
-
-    const hasActiveTab = smartSolutionsData.some((item) => item.id === activeTab);
-
-    if (!hasActiveTab) {
-      setActiveTab(smartSolutionsData[0].id);
-      setActiveIndex(0);
-    }
-  }, [smartSolutionsData, activeTab]);
+  const activeIndex = useMemo(() => {
+    const index = smartSolutionsData.findIndex((item) => item.id === activeTab);
+    return index === -1 ? 0 : index;
+  }, [activeTab, smartSolutionsData]);
 
   const activeSolution = useMemo(() => {
-    return (
-      smartSolutionsData.find((item) => item.id === activeTab) ||
-      smartSolutionsData[0]
-    );
-  }, [activeTab, smartSolutionsData]);
-
-  useEffect(() => {
-    const currentIndex = smartSolutionsData.findIndex(
-      (item) => item.id === activeTab
-    );
-    setActiveIndex(currentIndex === -1 ? 0 : currentIndex);
-  }, [activeTab, smartSolutionsData]);
+    return smartSolutionsData[activeIndex] || null;
+  }, [activeIndex, smartSolutionsData]);
 
   const goToIndex = (index) => {
+    if (!smartSolutionsData.length) return;
+
     const safeIndex = Math.max(0, Math.min(index, smartSolutionsData.length - 1));
     setActiveTab(smartSolutionsData[safeIndex].id);
   };
@@ -257,7 +308,7 @@ export default function MainSmartAccordion() {
               onClick={goPrev}
               aria-label={t.mainSmartAccordion.ui.previousSolution}
             >
-              {isArabic ? <FaArrowRight /> : <FaArrowLeft />}
+              {isArabic ? <ArrowRightIcon /> : <ArrowLeftIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -274,7 +325,7 @@ export default function MainSmartAccordion() {
               onClick={goNext}
               aria-label={t.mainSmartAccordion.ui.nextSolution}
             >
-              {isArabic ? <FaArrowLeft /> : <FaArrowRight />}
+              {isArabic ? <ArrowLeftIcon /> : <ArrowRightIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -304,7 +355,7 @@ export default function MainSmartAccordion() {
           className={styles.arrowButton}
           aria-label={t.mainSmartAccordion.ui.openSection}
         >
-          <MdOutlineArrowOutward />
+          <ArrowOutwardIcon />
         </button>
       </div>
 
@@ -320,7 +371,9 @@ export default function MainSmartAccordion() {
               <ul className={styles.list}>{renderListItems(section.items)}</ul>
             )}
 
-            {section.type === "cards" && renderCards(section.items, styles)}
+            {section.type === "cards" && (
+              <SolutionCards items={section.items} styles={styles} />
+            )}
           </div>
         ))}
 
@@ -342,6 +395,8 @@ export default function MainSmartAccordion() {
                     alt={`${activeSolution.title} ${index + 1}`}
                     width={600}
                     height={290}
+                    loading="lazy"
+                    sizes="(max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, 33vw"
                   />
                 </div>
               </div>

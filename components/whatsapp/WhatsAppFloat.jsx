@@ -20,7 +20,7 @@ export default function WhatsAppFloat() {
   const hideTimerRef = useRef(null);
   const repeatTimerRef = useRef(null);
 
-  const phoneNumber = "971501234567";
+  const phoneNumber = "963949612992";
 
   const bubbleMessages = useMemo(() => {
     return t?.whatsappWidget?.bubbleMessages || [];

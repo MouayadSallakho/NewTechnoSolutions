@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback } from "react";
 import Styles from "./Footer.module.css";
 import { useLanguage } from "@/context/LanguageContext";
@@ -71,7 +72,7 @@ export default function Footer() {
 
               <div className={Styles.mapWrapper}>
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d39329.60889758414!2d5.7063137939108!3d51.96859154248507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c7ab5ede805457%3A0x5a05400d519f4782!2z2YHYp9iu2YrZhtmK2YbYrNmG!5e0!3m2!1sar!2snl!4v1773664864406!5m2!1sar!2snl"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6020.753773799345!2d36.299592699999984!3d33.51243949999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e72c221428d5%3A0xa9bfc9b0fc1afed3!2z2LTYsdmD2Kkg2KfZhNi52YLYp9iv!5e1!3m2!1sar!2s!4v1775901709374!5m2!1sar!2s"
                   width="100%"
                   height="260"
                   style={{ border: 0 }}
@@ -93,16 +94,16 @@ export default function Footer() {
                       <h4>{t.footer.groups.quickLinks}</h4>
                       <ul>
                         <li>
-                          <a href="#">{t.footer.links.home}</a>
+                          <Link href="/">{t.footer.links.home}</Link>
                         </li>
                         <li>
-                          <a href="#">{t.footer.links.about}</a>
+                          <Link href="/about-us">{t.footer.links.about}</Link>
                         </li>
                         <li>
-                          <a href="#">{t.footer.links.solutions}</a>
+                          <Link href="/solutions">{t.footer.links.solutions}</Link>
                         </li>
                         <li>
-                          <a href="#">{t.footer.links.contact}</a>
+                          <Link href="/contact">{t.footer.links.contact}</Link>
                         </li>
                       </ul>
                     </div>
@@ -113,11 +114,12 @@ export default function Footer() {
                       <h4>{t.footer.groups.followUs}</h4>
                       <ul>
                         <li>
-                          <a href="#">
-                            <span
-                              className={Styles.socialIcon}
-                              aria-hidden="true"
-                            >
+                          <a
+                            href="https://www.instagram.com/tchno_solutions?igsh=aHFjNG9oNHR1MW04"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span className={Styles.socialIcon} aria-hidden="true">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="16"
@@ -131,51 +133,35 @@ export default function Footer() {
                             {t.footer.social.instagram}
                           </a>
                         </li>
+
                         <li>
-                          <a href="#">
-                            <span
-                              className={Styles.socialIcon}
-                              aria-hidden="true"
-                            >
+                          <a
+                            href="https://www.facebook.com/share/1B9cUHzqBN/?mibextid=wwXIfr"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span className={Styles.socialIcon} aria-hidden="true">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="16"
                                 height="16"
                                 viewBox="0 0 24 24"
-                                fill="none"
+                                fill="currentColor"
                               >
-                                <path
-                                  d="M12 12.5C13.933 12.5 15.5 10.933 15.5 9C15.5 7.067 13.933 5.5 12 5.5C10.067 5.5 8.5 7.067 8.5 9C8.5 10.933 10.067 12.5 12 12.5Z"
-                                  stroke="currentColor"
-                                  strokeWidth="1.8"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                                <path
-                                  d="M19.5 9C19.5 14.5 12 18.5 12 18.5S4.5 14.5 4.5 9C4.5 7.01088 5.29018 5.10322 6.6967 3.6967C8.10322 2.29018 10.0109 1.5 12 1.5C13.9891 1.5 15.8968 2.29018 17.3033 3.6967C18.7098 5.10322 19.5 7.01088 19.5 9Z"
-                                  stroke="currentColor"
-                                  strokeWidth="1.8"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
-                                <path
-                                  d="M19.5 13.5C20.833 14.167 21.5 15 21.5 16C21.5 18.209 17.247 20 12 20C6.753 20 2.5 18.209 2.5 16C2.5 15 3.167 14.167 4.5 13.5"
-                                  stroke="currentColor"
-                                  strokeWidth="1.8"
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                />
+                                <path d="M13.5 22V13.8H16.3L16.72 10.6H13.5V8.56C13.5 7.64 13.76 7.01 15.08 7.01H16.83V4.15C15.98 4.03 15.13 3.97 14.27 3.98C11.72 3.98 9.97 5.54 9.97 8.41V10.6H7.2V13.8H9.97V22H13.5Z" />
                               </svg>
                             </span>
-                            {t.footer.social.dribbble}
+                            {t.footer.social.facebook}
                           </a>
                         </li>
+
                         <li>
-                          <a href="#">
-                            <span
-                              className={Styles.socialIcon}
-                              aria-hidden="true"
-                            >
+                          <a
+                            href="https://www.linkedin.com/company/techno-solutions-sy/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <span className={Styles.socialIcon} aria-hidden="true">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="16"
@@ -198,13 +184,19 @@ export default function Footer() {
                       <h4>{t.footer.groups.contactUs}</h4>
                       <ul>
                         <li>
-                          <a href="#">{t.footer.contact.address}</a>
+                          <a
+                            href="https://www.google.com/maps/search/?api=1&query=Sangaqdar%2C+Damascus%2C+Syria"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {t.footer.contact.address}
+                          </a>
                         </li>
                         <li>
-                          <a href="tel:+12345678910">{t.footer.contact.phone}</a>
+                          <a href="tel:+963949612992">{t.footer.contact.phone}</a>
                         </li>
                         <li>
-                          <a href="mailto:hello@opalhaus.com">
+                          <a href="mailto:contact@tchnosolutions.sy">
                             {t.footer.contact.email}
                           </a>
                         </li>

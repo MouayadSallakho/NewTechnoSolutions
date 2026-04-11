@@ -54,7 +54,7 @@
   font-size: 32px;
   line-height: 32px;
   letter-spacing: 1px;
-  font-family: Axiforma-Thin;
+ font-family: inherit;
 }
 
 /* equal height columns */
@@ -135,7 +135,7 @@
   font-size: 24px;
   line-height: 28px;
   font-weight: 500;
-  font-family: Axiforma-Medium;
+  font-family: inherit;
 }
 
 .officeCallIcon {
@@ -160,7 +160,7 @@
   font-size: 18px;
   line-height: 28px;
   font-weight: 600;
-  font-family: Axiforma-Medium;
+  font-family: inherit;
 }
 
 .officeInfo p,

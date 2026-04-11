@@ -34,7 +34,7 @@
 
 .topTag p {
   margin: 0;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 28px;
   line-height: 1;
@@ -44,7 +44,7 @@
 
 .heroTitle {
   margin: 0 0 34px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 300;
   font-size: clamp(64px, 10vw, 112px);
   line-height: 0.95;

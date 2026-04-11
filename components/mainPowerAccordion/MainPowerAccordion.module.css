@@ -62,7 +62,7 @@
   color: #ffffff;
   padding: 16px 25px;
   border-radius: 999px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 400;
   line-height: 1;
@@ -142,7 +142,7 @@
   background: #535357;
   color: #ffffff;
   padding: 18px 34px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-size: 18px;
   font-weight: 400;
   line-height: 1;
@@ -226,7 +226,7 @@
 .address h2 {
   margin: 0;
   color: #171717;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-size: 42px;
   font-weight: 400;
   line-height: 1.15;
@@ -261,6 +261,11 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 10px 24px rgba(var(--accent-rgb), 0.22);
+}
+
+.arrowButton svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .arrowButton::before {
@@ -382,6 +387,7 @@
 
 .cardsMobile {
   display: none;
+  min-width: 0;
 }
 
 .box {
@@ -445,7 +451,7 @@
 .box p {
   margin: 0;
   color: #262626;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.5;
@@ -454,13 +460,24 @@
 
 /* cards swiper pagination */
 .cardsSwiper {
+  width: 100%;
+  min-width: 0;
   overflow: visible !important;
   padding-bottom: 54px !important;
 }
 
+.cardsSwiper :global(.swiper-wrapper) {
+  align-items: stretch;
+}
+
+.cardsSwiper :global(.swiper-slide) {
+  height: auto;
+  min-width: 0;
+}
+
 .cardsSwiper :global(.swiper-pagination) {
   position: static !important;
-  margin-top: 22px;
+  margin-top: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -723,6 +740,8 @@
 
   .cardsMobile {
     display: block;
+    width: 100%;
+    min-width: 0;
     content-visibility: auto;
     contain-intrinsic-size: 1px 260px;
   }
@@ -771,28 +790,28 @@
 }
 
 .tagButton {
-  font-family: Axiforma-Medium;
+  font-family: inherit;
 }
 
 .address {
-  font-family: Axiforma-Medium;
+  font-family: inherit;
 }
 
 .textContent {
-  font-family: Axiforma-Thin;
+ font-family: inherit;
 }
 
 .textParagraph {
-  font-family: Axiforma-Thin;
+ font-family: inherit;
 }
 
 .textContent strong,
 .textParagraph strong {
-  font-family: Axiforma-Regular;
+  font-family: inherit;
 }
 
 .list li {
-  font-family: Axiforma-Thin;
+ font-family: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {

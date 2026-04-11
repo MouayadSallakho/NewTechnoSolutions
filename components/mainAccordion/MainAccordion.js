@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { MdOutlineArrowOutward } from "react-icons/md";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { useMemo, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { useLanguage } from "@/context/LanguageContext";
@@ -56,6 +54,73 @@ const solutionsMeta = [
   },
 ];
 
+function ArrowOutwardIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M7 17L17 7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 7H17V15"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowLeftIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M15 6L9 12L15 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M9 6L15 12L9 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function renderTextContent(content, styles) {
   if (Array.isArray(content)) {
     return content.map((paragraph, index) => (
@@ -69,7 +134,26 @@ function renderTextContent(content, styles) {
   return <span className={styles.textContent}>{content}</span>;
 }
 
-function renderCards(items, styles) {
+function renderRichListItems(items) {
+  return items.map((item, itemIndex) => (
+    <li key={itemIndex}>
+      {typeof item === "object" && item !== null ? (
+        <>
+          {item.strong ? <strong>{item.strong} </strong> : null}
+          {item.text ? item.text : null}
+        </>
+      ) : (
+        item
+      )}
+    </li>
+  ));
+}
+
+function renderPlainListItems(items) {
+  return items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>);
+}
+
+function FeatureCards({ items, styles }) {
   return (
     <>
       <div className={styles.cardsDesktop}>
@@ -84,6 +168,7 @@ function renderCards(items, styles) {
                     className={styles.cardIcon}
                     width={38}
                     height={38}
+                    loading="lazy"
                   />
                 </div>
 
@@ -127,6 +212,7 @@ function renderCards(items, styles) {
                     className={styles.cardIcon}
                     width={38}
                     height={38}
+                    loading="lazy"
                   />
                 </div>
 
@@ -143,12 +229,13 @@ function renderCards(items, styles) {
 
 export default function MainAccordion({ variant = "strato" }) {
   const { t, isArabic } = useLanguage();
-
   const accordionContent = t.mainAccordion;
 
   const solutionsData = useMemo(() => {
+    const metaMap = new Map(solutionsMeta.map((item) => [item.id, item]));
+
     return accordionContent.items.map((item) => {
-      const meta = solutionsMeta.find((metaItem) => metaItem.id === item.id);
+      const meta = metaMap.get(item.id);
 
       return {
         ...item,
@@ -158,31 +245,19 @@ export default function MainAccordion({ variant = "strato" }) {
   }, [accordionContent]);
 
   const [activeTab, setActiveTab] = useState(solutionsData[0]?.id || "");
-  const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    if (!solutionsData.length) return;
-
-    const hasActiveTab = solutionsData.some((item) => item.id === activeTab);
-
-    if (!hasActiveTab) {
-      setActiveTab(solutionsData[0].id);
-      setActiveIndex(0);
-    }
-  }, [solutionsData, activeTab]);
+  const activeIndex = useMemo(() => {
+    const index = solutionsData.findIndex((item) => item.id === activeTab);
+    return index === -1 ? 0 : index;
+  }, [activeTab, solutionsData]);
 
   const activeSolution = useMemo(() => {
-    return (
-      solutionsData.find((item) => item.id === activeTab) || solutionsData[0]
-    );
-  }, [activeTab, solutionsData]);
-
-  useEffect(() => {
-    const currentIndex = solutionsData.findIndex((item) => item.id === activeTab);
-    setActiveIndex(currentIndex === -1 ? 0 : currentIndex);
-  }, [activeTab, solutionsData]);
+    return solutionsData[activeIndex] || null;
+  }, [activeIndex, solutionsData]);
 
   const goToIndex = (index) => {
+    if (!solutionsData.length) return;
+
     const safeIndex = Math.max(0, Math.min(index, solutionsData.length - 1));
     setActiveTab(solutionsData[safeIndex].id);
   };
@@ -222,7 +297,7 @@ export default function MainAccordion({ variant = "strato" }) {
               onClick={goPrev}
               aria-label={t.mainAccordion.ui.previousSolution}
             >
-              {isArabic ? <FaArrowRight /> : <FaArrowLeft />}
+              {isArabic ? <ArrowRightIcon /> : <ArrowLeftIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -243,7 +318,7 @@ export default function MainAccordion({ variant = "strato" }) {
               onClick={goNext}
               aria-label={t.mainAccordion.ui.nextSolution}
             >
-              {isArabic ? <FaArrowLeft /> : <FaArrowRight />}
+              {isArabic ? <ArrowLeftIcon /> : <ArrowRightIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -273,7 +348,7 @@ export default function MainAccordion({ variant = "strato" }) {
           className={styles.arrowButton}
           aria-label={t.mainAccordion.ui.openSection}
         >
-          <MdOutlineArrowOutward />
+          <ArrowOutwardIcon />
         </button>
       </div>
 
@@ -287,26 +362,13 @@ export default function MainAccordion({ variant = "strato" }) {
 
             {section.type === "list" && (
               <ul className={styles.list}>
-                {section.items.map((item, itemIndex) => (
-                  <li key={itemIndex}>
-                    {typeof item === "object" && item.strong ? (
-                      <>
-                        <strong>{item.strong} </strong>
-                        {item.text}
-                      </>
-                    ) : (
-                      item
-                    )}
-                  </li>
-                ))}
+                {renderRichListItems(section.items)}
               </ul>
             )}
 
             {section.type === "plain-list" && (
               <ul className={styles.plainList}>
-                {section.items.map((item, itemIndex) => (
-                  <li key={itemIndex}>{item}</li>
-                ))}
+                {renderPlainListItems(section.items)}
               </ul>
             )}
           </div>
@@ -315,7 +377,7 @@ export default function MainAccordion({ variant = "strato" }) {
         {activeSolution.featureSection && (
           <div className={styles.sec}>
             <p>{activeSolution.featureSection.heading}</p>
-            {renderCards(activeSolution.featureSection.items, styles)}
+            <FeatureCards items={activeSolution.featureSection.items} styles={styles} />
           </div>
         )}
 
@@ -337,6 +399,8 @@ export default function MainAccordion({ variant = "strato" }) {
                     alt={`${activeSolution.title} ${index + 1}`}
                     width={600}
                     height={290}
+                    loading="lazy"
+                    sizes="(max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, 33vw"
                   />
                 </div>
               </div>

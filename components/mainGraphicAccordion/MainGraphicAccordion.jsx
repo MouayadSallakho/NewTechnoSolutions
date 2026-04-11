@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { MdOutlineArrowOutward } from "react-icons/md";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { useMemo, useState } from "react";
 import {
   FaPalette,
   FaPenNib,
@@ -81,6 +79,73 @@ const iconMap = {
   FaCheckCircle,
 };
 
+function ArrowOutwardIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M7 17L17 7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 7H17V15"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowLeftIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M15 6L9 12L15 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M9 6L15 12L9 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function renderTextContent(content, styles) {
   if (Array.isArray(content)) {
     return content.map((paragraph, index) => (
@@ -97,10 +162,10 @@ function renderTextContent(content, styles) {
 function renderListItems(items) {
   return items.map((item, itemIndex) => (
     <li key={itemIndex}>
-      {typeof item === "object" && item.strong ? (
+      {typeof item === "object" && item !== null ? (
         <>
-          <strong>{item.strong} </strong>
-          {item.text}
+          {item.strong ? <strong>{item.strong} </strong> : null}
+          {item.text ? item.text : null}
         </>
       ) : (
         item
@@ -109,7 +174,7 @@ function renderListItems(items) {
   ));
 }
 
-function renderCards(items, styles) {
+function GraphicCards({ items, styles }) {
   return (
     <>
       <div className={styles.cardsDesktop}>
@@ -175,12 +240,13 @@ function renderCards(items, styles) {
 
 export default function MainGraphicAccordion() {
   const { t, isArabic } = useLanguage();
-
   const accordionContent = t.mainGraphicAccordion;
 
   const graphicSolutionsData = useMemo(() => {
+    const metaMap = new Map(graphicSolutionsMeta.map((item) => [item.id, item]));
+
     return accordionContent.items.map((item) => {
-      const meta = graphicSolutionsMeta.find((metaItem) => metaItem.id === item.id);
+      const meta = metaMap.get(item.id);
 
       return {
         ...item,
@@ -190,34 +256,19 @@ export default function MainGraphicAccordion() {
   }, [accordionContent]);
 
   const [activeTab, setActiveTab] = useState(graphicSolutionsData[0]?.id || "");
-  const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    if (!graphicSolutionsData.length) return;
-
-    const hasActiveTab = graphicSolutionsData.some((item) => item.id === activeTab);
-
-    if (!hasActiveTab) {
-      setActiveTab(graphicSolutionsData[0].id);
-      setActiveIndex(0);
-    }
-  }, [graphicSolutionsData, activeTab]);
+  const activeIndex = useMemo(() => {
+    const index = graphicSolutionsData.findIndex((item) => item.id === activeTab);
+    return index === -1 ? 0 : index;
+  }, [activeTab, graphicSolutionsData]);
 
   const activeSolution = useMemo(() => {
-    return (
-      graphicSolutionsData.find((item) => item.id === activeTab) ||
-      graphicSolutionsData[0]
-    );
-  }, [activeTab, graphicSolutionsData]);
-
-  useEffect(() => {
-    const currentIndex = graphicSolutionsData.findIndex(
-      (item) => item.id === activeTab
-    );
-    setActiveIndex(currentIndex === -1 ? 0 : currentIndex);
-  }, [activeTab, graphicSolutionsData]);
+    return graphicSolutionsData[activeIndex] || null;
+  }, [activeIndex, graphicSolutionsData]);
 
   const goToIndex = (index) => {
+    if (!graphicSolutionsData.length) return;
+
     const safeIndex = Math.max(0, Math.min(index, graphicSolutionsData.length - 1));
     setActiveTab(graphicSolutionsData[safeIndex].id);
   };
@@ -253,7 +304,7 @@ export default function MainGraphicAccordion() {
               onClick={goPrev}
               aria-label={t.mainGraphicAccordion.ui.previousSolution}
             >
-              {isArabic ? <FaArrowRight /> : <FaArrowLeft />}
+              {isArabic ? <ArrowRightIcon /> : <ArrowLeftIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -270,7 +321,7 @@ export default function MainGraphicAccordion() {
               onClick={goNext}
               aria-label={t.mainGraphicAccordion.ui.nextSolution}
             >
-              {isArabic ? <FaArrowLeft /> : <FaArrowRight />}
+              {isArabic ? <ArrowLeftIcon /> : <ArrowRightIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -300,7 +351,7 @@ export default function MainGraphicAccordion() {
           className={styles.arrowButton}
           aria-label={t.mainGraphicAccordion.ui.openSection}
         >
-          <MdOutlineArrowOutward />
+          <ArrowOutwardIcon />
         </button>
       </div>
 
@@ -316,7 +367,9 @@ export default function MainGraphicAccordion() {
               <ul className={styles.list}>{renderListItems(section.items)}</ul>
             )}
 
-            {section.type === "cards" && renderCards(section.items, styles)}
+            {section.type === "cards" && (
+              <GraphicCards items={section.items} styles={styles} />
+            )}
           </div>
         ))}
 
@@ -338,6 +391,8 @@ export default function MainGraphicAccordion() {
                     alt={`${activeSolution.title} ${index + 1}`}
                     width={600}
                     height={290}
+                    loading="lazy"
+                    sizes="(max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, 33vw"
                   />
                 </div>
               </div>

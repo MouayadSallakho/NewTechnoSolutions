@@ -23,7 +23,7 @@
 
 .topTag p {
   margin: 0;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 20px;
   line-height: 1;
@@ -38,7 +38,7 @@
 
 .newsTitle {
   margin: 0 0 20px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 24px;
   line-height: 1.4;
@@ -71,7 +71,7 @@
   padding: 0 72px 0 22px;
   outline: none;
   color: #ffffff;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-size: 15px;
   transition: border-color 0.3s ease, background-color 0.3s ease;
 }
@@ -119,7 +119,7 @@
 
 .mapWrapper iframe {
   display: block;
-  max-height: 200px;
+  max-height: 220px;
 }
 
 .right {
@@ -132,12 +132,12 @@
 
 .linkGroup h4 {
   margin: 0 0 18px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: 20px;
   line-height: 1.3;
   color: #ffffff;
-  font-family: Axiforma-Bold;
+font-family: inherit;
 }
 
 .linkGroup ul {
@@ -158,7 +158,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 16px;
   line-height: 1.6;
@@ -188,7 +188,7 @@
 .bottom p {
   margin: 0;
   text-align: center;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 14px;
   line-height: 1.6;

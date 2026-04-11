@@ -41,7 +41,7 @@
 }
 
 .number {
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 42px;
   line-height: 1;
@@ -54,7 +54,7 @@
 
 .content h3 {
   margin: 0 0 26px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 500;
   font-size: 34px;
   line-height: 1.2;
@@ -120,7 +120,7 @@
 .features li {
   position: relative;
   margin-bottom: 20px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-size: 18px;
   line-height: 1.5;

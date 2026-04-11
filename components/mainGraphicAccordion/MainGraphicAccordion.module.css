@@ -62,7 +62,7 @@
   color: #ffffff;
   padding: 16px 25px;
   border-radius: 999px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 400;
   line-height: 1;
@@ -80,6 +80,15 @@
 .tagButton:hover {
   background: rgba(255, 255, 255, 0.06);
   transform: translateY(-1px);
+}
+
+.tagButton:focus-visible,
+.mobileCurrentTab:focus-visible,
+.mobileNavBtn:focus-visible,
+.mobileDot:focus-visible,
+.arrowButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .activeTag {
@@ -133,7 +142,7 @@
   background: #5b5b61;
   color: #ffffff;
   padding: 18px 34px;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-size: 18px;
   font-weight: 400;
   line-height: 1;
@@ -252,6 +261,11 @@
     0 10px 24px rgba(var(--accent-rgb), 0.22);
 }
 
+.arrowButton svg {
+  display: block;
+  flex-shrink: 0;
+}
+
 .arrowButton::before {
   content: "";
   position: absolute;
@@ -365,10 +379,13 @@
 /* cards */
 .cardsDesktop {
   display: block;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 340px;
 }
 
 .cardsMobile {
   display: none;
+  min-width: 0;
 }
 
 .cardBox {
@@ -434,13 +451,24 @@
 
 /* cards swiper */
 .cardsSwiper {
+  width: 100%;
+  min-width: 0;
   overflow: visible !important;
   padding-bottom: 54px !important;
 }
 
+.cardsSwiper :global(.swiper-wrapper) {
+  align-items: stretch;
+}
+
+.cardsSwiper :global(.swiper-slide) {
+  height: auto;
+  min-width: 0;
+}
+
 .cardsSwiper :global(.swiper-pagination) {
   position: static !important;
-  margin-top: 22px;
+  margin-top: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -475,6 +503,8 @@
 /* images */
 .holderImages {
   margin-top: 54px;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 360px;
 }
 
 .boxx {
@@ -526,6 +556,7 @@
     opacity: 0;
     transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -694,6 +725,10 @@
 
   .cardsMobile {
     display: block;
+    width: 100%;
+    min-width: 0;
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 250px;
   }
 
   .cardBox {
@@ -738,31 +773,51 @@
 }
 
 .tagButton {
-  font-family: Axiforma-Medium;
+  font-family: inherit;
 }
 
 .address {
-  font-family: Axiforma-Medium;
+  font-family: inherit;
 }
 
 .textContent {
-  font-family: Axiforma-Thin;
-}
-
-.textContent {
-  font-family: Axiforma-Thin;
+ font-family: inherit;
 }
 
 .textParagraph {
-  font-family: Axiforma-Thin;
+ font-family: inherit;
 }
 
 .textContent strong,
 .textParagraph strong {
-  font-family: Axiforma-Regular;
+  font-family: inherit;
 }
 
 .list li,
 .plainList li {
-  font-family: Axiforma-Thin;
+ font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagButton,
+  .mobileNavBtn,
+  .mobileDot,
+  .arrowButton,
+  .allDetails,
+  .cardBox,
+  .cardsSwiper :global(.swiper-pagination-bullet) {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .tagButton:hover,
+  .mobileNavBtn:hover,
+  .arrowButton:hover,
+  .cardBox:hover {
+    transform: none !important;
+  }
+
+  .allDetails {
+    animation: none !important;
+  }
 }

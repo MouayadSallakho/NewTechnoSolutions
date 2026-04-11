@@ -424,20 +424,18 @@ footer: {
 
   social: {
     instagram: "Instagram",
-    dribbble: "Dribbble",
+    facebook: "Facebook",
     linkedin: "LinkedIn",
   },
 
   contact: {
-    address: "123 Creative Avenue, New York, NY",
-    phone: "+1 (234) 567-8910",
-    email: "hello@opalhaus.com",
+    address: "Sangaqdar, Damascus, Syria",
+    phone: "+963949612992",
+    email: "contact@tchnosolutions.sy",
   },
 
   copyright: "© 2014 Techno Solutions® All Rights Reserved.",
 },
-
-
 
 
 

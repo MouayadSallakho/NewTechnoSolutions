@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import styles from "./HeaderPower.module.css";
 
@@ -76,6 +76,25 @@ function ArrowUpRightIcon() {
   );
 }
 
+function DesktopIndicator({ isActive }) {
+  if (isActive) {
+    return (
+      <span className={styles.activeIcon}>
+        <ArrowUpRightIcon />
+      </span>
+    );
+  }
+
+  return (
+    <span className={styles.navIndicator}>
+      <span className={styles.navDot}></span>
+      <span className={styles.hoverIcon}>
+        <ArrowUpRightIcon />
+      </span>
+    </span>
+  );
+}
+
 export default function HeaderPower() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
@@ -124,60 +143,46 @@ export default function HeaderPower() {
     [t]
   );
 
-  const isLinkActive = useCallback(
-    (href) => {
-      if (href === "/") return pathname === "/";
-      return pathname === href || pathname.startsWith(`${href}/`);
-    },
-    [pathname]
-  );
+  const isLinkActive = (href) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   const isSolutionsActive =
     pathname === "/solutions" || pathname.startsWith("/solutions/");
 
-  const handleChangeLanguage = useCallback(
-    (selectedLanguage) => {
-      setLanguage(selectedLanguage);
-    },
-    [setLanguage]
-  );
+  const handleChangeLanguage = (selectedLanguage) => {
+    setLanguage(selectedLanguage);
+  };
 
-  const handleToggleMenu = useCallback(() => {
+  const handleToggleMenu = () => {
     setMenuOpen((prev) => !prev);
-  }, []);
+  };
 
-  const handleCloseMenu = useCallback(() => {
+  const handleCloseMenu = () => {
     setMenuOpen(false);
     setMobileSolutionsOpen(false);
-  }, []);
+  };
 
-  const toggleMobileSolutions = useCallback(() => {
+  const toggleMobileSolutions = () => {
     setMobileSolutionsOpen((prev) => !prev);
-  }, []);
+  };
 
   useEffect(() => {
     setMenuOpen(false);
     setMobileSolutionsOpen(false);
   }, [pathname]);
 
-  const renderDesktopIndicator = useCallback((isActive) => {
-    if (isActive) {
-      return (
-        <span className={styles.activeIcon}>
-          <ArrowUpRightIcon />
-        </span>
-      );
-    }
+  useEffect(() => {
+    if (!menuOpen) return undefined;
 
-    return (
-      <span className={styles.navIndicator}>
-        <span className={styles.navDot}></span>
-        <span className={styles.hoverIcon}>
-          <ArrowUpRightIcon />
-        </span>
-      </span>
-    );
-  }, []);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen]);
 
   return (
     <header className={styles.siteHeader}>
@@ -208,7 +213,7 @@ export default function HeaderPower() {
                 }`}
                 aria-current={pathname === "/" ? "page" : undefined}
               >
-                {renderDesktopIndicator(pathname === "/")}
+                <DesktopIndicator isActive={pathname === "/"} />
                 <span>{t.header.links.home}</span>
               </Link>
 
@@ -220,7 +225,7 @@ export default function HeaderPower() {
                   }`}
                   aria-current={isSolutionsActive ? "page" : undefined}
                 >
-                  {renderDesktopIndicator(isSolutionsActive)}
+                  <DesktopIndicator isActive={isSolutionsActive} />
                   <span>{t.header.links.solutions}</span>
                 </Link>
 
@@ -250,7 +255,7 @@ export default function HeaderPower() {
                       }`}
                       aria-current={isActive ? "page" : undefined}
                     >
-                      {renderDesktopIndicator(isActive)}
+                      <DesktopIndicator isActive={isActive} />
                       <span>{link.label}</span>
                     </Link>
                   );

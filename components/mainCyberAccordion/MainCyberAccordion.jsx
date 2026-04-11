@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { MdOutlineArrowOutward } from "react-icons/md";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { useMemo, useState } from "react";
 import {
   FaNetworkWired,
   FaServer,
@@ -79,6 +77,73 @@ const iconMap = {
   FaBolt,
 };
 
+function ArrowOutwardIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="22"
+      height="22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M7 17L17 7"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 7H17V15"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowLeftIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M15 6L9 12L15 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M9 6L15 12L9 18"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function renderTextContent(content, styles) {
   if (Array.isArray(content)) {
     return content.map((paragraph, index) => (
@@ -95,10 +160,10 @@ function renderTextContent(content, styles) {
 function renderListItems(items) {
   return items.map((item, itemIndex) => (
     <li key={itemIndex}>
-      {typeof item === "object" && item.strong ? (
+      {typeof item === "object" && item !== null ? (
         <>
-          <strong>{item.strong} </strong>
-          {item.text}
+          {item.strong ? <strong>{item.strong} </strong> : null}
+          {item.text ? item.text : null}
         </>
       ) : (
         item
@@ -107,7 +172,7 @@ function renderListItems(items) {
   ));
 }
 
-function renderCards(items, styles) {
+function CyberCards({ items, styles }) {
   return (
     <>
       <div className={styles.cardsDesktop}>
@@ -173,12 +238,13 @@ function renderCards(items, styles) {
 
 export default function MainCyberAccordion() {
   const { t, isArabic } = useLanguage();
-
   const accordionContent = t.mainCyberAccordion;
 
   const cyberSolutionsData = useMemo(() => {
+    const metaMap = new Map(cyberSolutionsMeta.map((item) => [item.id, item]));
+
     return accordionContent.items.map((item) => {
-      const meta = cyberSolutionsMeta.find((metaItem) => metaItem.id === item.id);
+      const meta = metaMap.get(item.id);
 
       return {
         ...item,
@@ -188,34 +254,19 @@ export default function MainCyberAccordion() {
   }, [accordionContent]);
 
   const [activeTab, setActiveTab] = useState(cyberSolutionsData[0]?.id || "");
-  const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    if (!cyberSolutionsData.length) return;
-
-    const hasActiveTab = cyberSolutionsData.some((item) => item.id === activeTab);
-
-    if (!hasActiveTab) {
-      setActiveTab(cyberSolutionsData[0].id);
-      setActiveIndex(0);
-    }
-  }, [cyberSolutionsData, activeTab]);
+  const activeIndex = useMemo(() => {
+    const index = cyberSolutionsData.findIndex((item) => item.id === activeTab);
+    return index === -1 ? 0 : index;
+  }, [activeTab, cyberSolutionsData]);
 
   const activeSolution = useMemo(() => {
-    return (
-      cyberSolutionsData.find((item) => item.id === activeTab) ||
-      cyberSolutionsData[0]
-    );
-  }, [activeTab, cyberSolutionsData]);
-
-  useEffect(() => {
-    const currentIndex = cyberSolutionsData.findIndex(
-      (item) => item.id === activeTab
-    );
-    setActiveIndex(currentIndex === -1 ? 0 : currentIndex);
-  }, [activeTab, cyberSolutionsData]);
+    return cyberSolutionsData[activeIndex] || null;
+  }, [activeIndex, cyberSolutionsData]);
 
   const goToIndex = (index) => {
+    if (!cyberSolutionsData.length) return;
+
     const safeIndex = Math.max(0, Math.min(index, cyberSolutionsData.length - 1));
     setActiveTab(cyberSolutionsData[safeIndex].id);
   };
@@ -251,7 +302,7 @@ export default function MainCyberAccordion() {
               onClick={goPrev}
               aria-label={t.mainCyberAccordion.ui.previousSolution}
             >
-              {isArabic ? <FaArrowRight /> : <FaArrowLeft />}
+              {isArabic ? <ArrowRightIcon /> : <ArrowLeftIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -268,7 +319,7 @@ export default function MainCyberAccordion() {
               onClick={goNext}
               aria-label={t.mainCyberAccordion.ui.nextSolution}
             >
-              {isArabic ? <FaArrowLeft /> : <FaArrowRight />}
+              {isArabic ? <ArrowLeftIcon /> : <ArrowRightIcon />}
             </button>
           ) : (
             <div className={styles.mobileNavBtnPlaceholder}></div>
@@ -298,7 +349,7 @@ export default function MainCyberAccordion() {
           className={styles.arrowButton}
           aria-label={t.mainCyberAccordion.ui.openSection}
         >
-          <MdOutlineArrowOutward />
+          <ArrowOutwardIcon />
         </button>
       </div>
 
@@ -315,10 +366,14 @@ export default function MainCyberAccordion() {
             )}
 
             {section.type === "plain-list" && (
-              <ul className={styles.plainList}>{renderListItems(section.items)}</ul>
+              <ul className={styles.plainList}>
+                {renderListItems(section.items)}
+              </ul>
             )}
 
-            {section.type === "cards" && renderCards(section.items, styles)}
+            {section.type === "cards" && (
+              <CyberCards items={section.items} styles={styles} />
+            )}
           </div>
         ))}
 
@@ -340,6 +395,8 @@ export default function MainCyberAccordion() {
                     alt={`${activeSolution.title} ${index + 1}`}
                     width={600}
                     height={290}
+                    loading="lazy"
+                    sizes="(max-width: 767.98px) 100vw, (max-width: 991.98px) 50vw, 33vw"
                   />
                 </div>
               </div>

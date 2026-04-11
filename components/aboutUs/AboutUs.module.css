@@ -32,7 +32,7 @@
   margin: 0;
   color: #000;
   white-space: nowrap;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-style: normal;
   font-size: 24px;
@@ -44,7 +44,7 @@
 .description {
   margin: 0;
   color: #000;
-  font-family: "Axiforma", sans-serif;
+  font-family: inherit;
   font-weight: 400;
   font-style: normal;
   font-size: 32px;
